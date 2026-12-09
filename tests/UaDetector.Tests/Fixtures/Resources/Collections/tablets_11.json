@@ -3602,6 +3602,14 @@
   },
   {
     "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+    "headers": {
+      "Sec-CH-UA-Full-Version-List": "\"Google Chrome\";v=\"123.0.6312.99\", \" Not:A-Brand\";v=\"8.0.0.0\", \"Chromium\";v=\"123.0.6312.99\"",
+      "mobile": "0",
+      "model": "B31",
+      "cpuArchitecture": "Android",
+      "platformVersion": "10.0.0",
+      "uaFullVersion": "123.0.6312.99"
+    },
     "os": {
       "name": "Android",
       "code": 2,
