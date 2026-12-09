@@ -6964,10 +6964,15 @@
       "version": "11",
       "family": "Android"
     },
-    "client": {
-      "type": 1,
-      "name": "Huawei Mobile Services",
-      "version": "6.13.0.322"
+    "browser": {
+      "name": "Huawei Browser Mobile",
+      "code": 265,
+      "version": "14.0.5.303",
+      "family": "Chrome",
+      "engine": {
+        "name": "Blink",
+        "version": "83.0.4103.120"
+      }
     },
     "device": {
       "type": 3,
@@ -6986,10 +6991,15 @@
       "version": "11",
       "family": "Android"
     },
-    "client": {
-      "type": 1,
-      "name": "Huawei Mobile Services",
-      "version": "6.12.0.302"
+    "browser": {
+      "name": "Huawei Browser Mobile",
+      "code": 265,
+      "version": "11.0.8.303",
+      "family": "Chrome",
+      "engine": {
+        "name": "Blink",
+        "version": "80.0.3987.132"
+      }
     },
     "device": {
       "type": 3,

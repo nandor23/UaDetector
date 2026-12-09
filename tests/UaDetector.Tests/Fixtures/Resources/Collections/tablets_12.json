@@ -10947,10 +10947,15 @@
       "version": "12",
       "family": "Android"
     },
-    "client": {
-      "type": 1,
-      "name": "Huawei Mobile Services",
-      "version": "6.15.6.332"
+    "browser": {
+      "name": "Huawei Browser Mobile",
+      "code": 265,
+      "version": "16.0.9.302",
+      "family": "Chrome",
+      "engine": {
+        "name": "Blink",
+        "version": "114.0.5735.196"
+      }
     },
     "device": {
       "type": 3,
