@@ -3678,5 +3678,21 @@
       "name": "WhatsApp Web",
       "version": "2.2236.3"
     }
+  },
+  {
+    "userAgent": "Channels/7.0.2 (Apple TV; iOS 26.3; Scale/2.00)",
+    "client": {
+      "type": 1,
+      "name": "Channels",
+      "version": "7.0.2"
+    }
+  },
+  {
+    "userAgent": "ChannelsApp/7.0.2 (AppleTV11,1; tvOS 26.3; com.getchannels.dvr 2.23.1910; en-US; US/Pacific)",
+    "client": {
+      "type": 1,
+      "name": "Channels",
+      "version": "7.0.2"
+    }
   }
 ]
