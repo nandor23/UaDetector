@@ -399,6 +399,17 @@ public sealed class UaDetector : IUaDetector
             deviceType = DeviceType.Television;
         }
 
+        // Devices running iOS >= 13.0 are assumed to be a iPhone phablet
+        if (deviceType is null && os?.Name == OsNames.IOs && VersionComparer.IsGreaterThanOrEqual(os.Version, "13.0"))
+        {
+            deviceType = DeviceType.Phablet;
+
+            if (model is null)
+            {
+                model = "iPhone";
+            }
+        }
+
         // Devices containing "Andr0id" in the user agent string are assumed to be TVs.
         if (
             deviceType != DeviceType.Television

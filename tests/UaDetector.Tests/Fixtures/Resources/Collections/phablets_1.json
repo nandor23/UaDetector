@@ -10830,6 +10830,23 @@
     }
   },
   {
+    "userAgent": "ESPN Watch Extension/6396 CFNetwork/1333.0.4 Darwin/21.5.0",
+    "os": {
+      "name": "iOS",
+      "code": 183,
+      "version": "15.5",
+      "family": "iOS"
+    },
+    "device": {
+      "type": 11,
+      "model": "iPhone",
+      "brand": {
+        "name": "Apple",
+        "code": 98
+      }
+    }
+  },
+  {
     "userAgent": "com.google.GoogleMobile/443.5 iPhone/27.0 hw/iPhone19_2",
     "os": {
       "name": "iOS",

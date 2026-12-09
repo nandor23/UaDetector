@@ -318,6 +318,8 @@
       "version": "22296"
     },
     "device": {
+      "type": 11,
+      "model": "iPhone",
       "brand": {
         "name": "Apple",
         "code": 98
@@ -1873,6 +1875,8 @@
       "name": "Bose Music"
     },
     "device": {
+      "type": 11,
+      "model": "iPhone",
       "brand": {
         "name": "Apple",
         "code": 98
