@@ -3602,14 +3602,6 @@
   },
   {
     "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
-    "headers": {
-      "Sec-CH-UA-Full-Version-List": "\"Google Chrome\";v=\"123.0.6312.99\", \" Not:A-Brand\";v=\"8.0.0.0\", \"Chromium\";v=\"123.0.6312.99\"",
-      "mobile": "0",
-      "model": "B31",
-      "cpuArchitecture": "Android",
-      "platformVersion": "10.0.0",
-      "uaFullVersion": "123.0.6312.99"
-    },
     "os": {
       "name": "Android",
       "code": 2,
@@ -6964,10 +6956,15 @@
       "version": "11",
       "family": "Android"
     },
-    "client": {
-      "type": 1,
-      "name": "Huawei Mobile Services",
-      "version": "6.13.0.322"
+    "browser": {
+      "name": "Huawei Browser Mobile",
+      "code": 265,
+      "version": "14.0.5.303",
+      "family": "Chrome",
+      "engine": {
+        "name": "Blink",
+        "version": "83.0.4103.120"
+      }
     },
     "device": {
       "type": 3,
@@ -6986,10 +6983,15 @@
       "version": "11",
       "family": "Android"
     },
-    "client": {
-      "type": 1,
-      "name": "Huawei Mobile Services",
-      "version": "6.12.0.302"
+    "browser": {
+      "name": "Huawei Browser Mobile",
+      "code": 265,
+      "version": "11.0.8.303",
+      "family": "Chrome",
+      "engine": {
+        "name": "Blink",
+        "version": "80.0.3987.132"
+      }
     },
     "device": {
       "type": 3,
