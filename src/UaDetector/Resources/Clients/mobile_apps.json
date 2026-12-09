@@ -3127,6 +3127,11 @@
     "version": "$1"
   },
   {
+    "regex": "ChannelsApp/([\\d.]+)",
+    "name": "Channels",
+    "version": "$1"
+  },
+  {
     "regex": "dogtorance/[\\d.]+",
     "name": "Dogtorance"
   },
@@ -3141,7 +3146,7 @@
     "version": "$1"
   },
   {
-    "regex": "(?!AlohaBrowser)([^/;]*)/(\\d+\\.[\\d.]+) \\((?:iPhone|iPad); (?:iOS|iPadOS) [0-9.]+; Scale/[0-9.]+\\)",
+    "regex": "(?!AlohaBrowser)([^/;]*)/(\\d+\\.[\\d.]+) \\((?:iPhone|iPad|Apple TV); (?:iOS|iPadOS) [0-9.]+; Scale/[0-9.]+\\)",
     "name": "$1",
     "version": "$2"
   }
