@@ -1377,7 +1377,7 @@
     "version": "$1"
   },
   {
-    "regex": "mingw32|winhttp|WhatsApp/.*W$",
+    "regex": "mingw32|winhttp|ddg_win|WhatsApp/.*W$",
     "name": "Windows"
   },
   {

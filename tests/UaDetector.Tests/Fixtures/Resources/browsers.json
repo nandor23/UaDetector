@@ -15769,5 +15769,17 @@
         "version": "151.0.7922.199"
       }
     }
+  },
+  {
+    "userAgent": "ddg_win/0.177.4.0",
+    "browser": {
+      "name": "DuckDuckGo Privacy Browser",
+      "code": 186,
+      "version": "0.177.4.0",
+      "family": "Chrome",
+      "engine": {
+        "name": "Blink"
+      }
+    }
   }
 ]
