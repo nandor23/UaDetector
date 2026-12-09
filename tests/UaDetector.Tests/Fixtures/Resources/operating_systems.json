@@ -8451,5 +8451,13 @@
       "code": 212,
       "family": "Android"
     }
+  },
+  {
+    "userAgent": "ddg_win/0.177.4.0",
+    "os": {
+      "name": "Windows",
+      "code": 171,
+      "family": "Windows"
+    }
   }
 ]
