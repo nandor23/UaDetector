@@ -2660,16 +2660,16 @@
     }
   },
   {
-    "regex": "OP(?:RG)?X(?:/(\\d+[.\\d]+))?",
+    "regex": "Opera(?:%20)?GX/.+CFNetwork/.+Darwin/",
     "name": "Opera GX",
-    "version": "$1",
     "engine": {
       "default": "WebKit"
     }
   },
   {
-    "regex": "Opera(?:%20)?GX/.+CFNetwork/.+Darwin/",
+    "regex": "(?:OperaGX|OP(?:RG)?X)(?:/(\\d+[.\\d]+))?",
     "name": "Opera GX",
+    "version": "$1",
     "engine": {
       "default": "WebKit"
     }
