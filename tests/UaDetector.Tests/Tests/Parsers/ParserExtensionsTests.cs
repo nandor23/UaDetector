@@ -17,6 +17,39 @@ public class ParserExtensionsTests
         result.ShouldBe(expectedResult);
     }
 
+    [Test]
+    [MethodDataSource(nameof(CreateClientHintsTestData))]
+    public void CreateClientHints_ReturnsExpectedApp(
+        string userAgent,
+        string appHeader,
+        string expectedApp
+    )
+    {
+        var headers = new Dictionary<string, string?> { ["x-requested-with"] = appHeader };
+
+        var clientHints = ParserExtensions.CreateClientHints(userAgent, headers);
+
+        clientHints.App.ShouldBe(expectedApp);
+    }
+
+    public static IEnumerable<(
+        string userAgent,
+        string appHeader,
+        string expectedApp
+    )> CreateClientHintsTestData()
+    {
+        yield return (
+            "Mozilla/5.0 [FBAB/com.dopuz.klotski.riddle]",
+            "com.example.header",
+            "com.example.header"
+        );
+        yield return (
+            "Mozilla/5.0 [FBAB/com.dopuz.klotski.riddle]",
+            "XMLHttpRequest",
+            "com.dopuz.klotski.riddle"
+        );
+    }
+
     public static IEnumerable<(string useragent, bool result)> UserAgentTestData()
     {
         yield return (

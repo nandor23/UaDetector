@@ -1117,7 +1117,7 @@ public sealed partial class BrowserParser : IBrowserParser
             return false;
         }
 
-        var clientHints = ClientHints.Create(headers);
+        var clientHints = ParserExtensions.CreateClientHints(userAgent, headers);
 
         if (_clientParser.IsClient(userAgent, clientHints))
         {

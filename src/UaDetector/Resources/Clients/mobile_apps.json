@@ -53,9 +53,17 @@
     "name": "Apple TV"
   },
   {
-    "regex": "AudienceNetworkForAndroid.+(?:FBAV)(?:[ /]([\\d.]+))?",
-    "name": "Facebook Audience Network",
+    "regex": "StellaForiOS",
+    "name": "Stella"
+  },
+  {
+    "regex": "WhatsApp/([\\d.]+).+CloudAPI|WhatsAppSMBIPhone",
+    "name": "WhatsApp Business",
     "version": "$1"
+  },
+  {
+    "regex": "FBAB/([a-z0-9.]+)",
+    "name": "$1"
   },
   {
     "regex": "(?:mLite|MessengerLite(?:ForiOS)?).*(?:FBAV)(?:[ /]([\\d.]+))?",
@@ -142,7 +150,7 @@
     "version": "$1"
   },
   {
-    "regex": "com\\.google\\.Maps/([\\d.]+)",
+    "regex": "(?:com\\.google\\.Maps|AndroidMapsWebView)/([\\d.]+)",
     "name": "Google Maps",
     "version": "$1"
   },
@@ -231,11 +239,6 @@
   {
     "regex": "WhatsApp(?:/2)?$",
     "name": "Signal"
-  },
-  {
-    "regex": "WhatsApp/([\\d.]+).+CloudAPI",
-    "name": "WhatsApp Business",
-    "version": "$1"
   },
   {
     "regex": "WhatsApp/([\\d.]+) N$",
@@ -394,7 +397,12 @@
     "version": "$1"
   },
   {
-    "regex": "(?:com\\.google\\.GoogleMobile|GSA|GoogleApp)/([\\d.]+)?",
+    "regex": "GoogleApp/(\\d+[.\\d]+).+GoogleLens",
+    "name": "Google Lens",
+    "version": "$1"
+  },
+  {
+    "regex": "(?:com\\.google\\.GoogleMobile(?:\\.SearchOnGoogleActionExtension)?|GSA|GoogleApp)/([\\d.]+)?",
     "name": "Google Search App",
     "version": "$1"
   },
@@ -3134,6 +3142,19 @@
   {
     "regex": "dogtorance/[\\d.]+",
     "name": "Dogtorance"
+  },
+  {
+    "regex": "RingCentral",
+    "name": "RingCentral"
+  },
+  {
+    "regex": "com.zimride.instant",
+    "name": "zimride"
+  },
+  {
+    "regex": "RockstarGames/([\\d.]+)",
+    "name": "Rockstar Games Launcher",
+    "version": "$1"
   },
   {
     "regex": " (?!(?:AppleWebKit|brave|Cypress|Franz|Mailspring|Notion|Basecamp|Evernote|catalyst|ramboxpro|BlueMail|BeakerBrowser|Dezor|TweakStyle|Colibri|Polypane|Singlebox|Skye|VibeMate|(?:d|LT|Glass|Sushi|Flash|OhHai)Browser|Sizzy))([a-z0-9]*)(?:-desktop|-electron-app)?/(\\d+\\.[\\d.]+).*Electron/",
