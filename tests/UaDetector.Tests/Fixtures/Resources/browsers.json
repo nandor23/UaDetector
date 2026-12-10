@@ -15771,6 +15771,18 @@
     }
   },
   {
+    "userAgent": "OperaGX/3.3.2 (iPhone; iOS 27.0.1; Scale/3.00)",
+    "browser": {
+      "name": "Opera GX",
+      "code": 416,
+      "version": "3.3.2",
+      "family": "Opera",
+      "engine": {
+        "name": "WebKit"
+      }
+    }
+  },
+  {
     "userAgent": "ddg_win/0.177.4.0",
     "browser": {
       "name": "DuckDuckGo Privacy Browser",
