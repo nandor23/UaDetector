@@ -227,7 +227,7 @@ builder.Services.AddUaDetector(options =>
 ## ⚡ Benchmarks
 
 Both UaDetector and UaDetector.Lite load regular expressions into memory for parsing.
-If memory usage is a concern, UaDetector.Lite uses **5.6 times less memory** (32.38 MB vs 181.88 MB)
+If memory usage is a concern, UaDetector.Lite uses **6.4× less memory** (31.00 MB vs 197.64 MB)
 than UaDetector while maintaining the same functionality at the cost of parsing speed.
 
 > [!NOTE]
@@ -238,13 +238,12 @@ than UaDetector while maintaining the same functionality at the cost of parsing 
 
 ### Library Comparison
 
-| Method          | Mean       | Error    | StdDev   | Ratio  | Allocated | Alloc Ratio |
+| Method             | Mean       | Error    | StdDev   | Ratio | Allocated | Alloc Ratio |
 |------------------- |-----------:|---------:|---------:|------:|----------:|------------:|
-| UAParser  |   354.0 us |  1.89 us |  1.67 us |  0.41 |  36.08 KB |       18.25 |
-| UaDetector          |   863.0 us |  6.96 us |  6.17 us |  1.00 |  1.98 KB |        1.00 |
-| UaDetector.Lite   | 2,564.9 us | 31.21 us | 27.67 us |  2.97 |   1.98 KB |        1.00 |
+| UAParser           |   354.0 us |  1.89 us |  1.67 us |  0.41 |  36.08 KB |       18.25 |
+| UaDetector         |   863.0 us |  6.96 us |  6.17 us |  1.00 |   1.98 KB |        1.00 |
+| UaDetector.Lite    | 2,564.9 us | 31.21 us | 27.67 us |  2.97 |   1.98 KB |        1.00 |
 | DeviceDetector.NET | 2,047.5 us | 23.50 us | 20.83 us |  2.37 | 352.94 KB |      178.48 |
-
 
 ### Individual Parser Performance
 
