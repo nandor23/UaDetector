@@ -1,8 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
-using System.Text.RegularExpressions;
 using UaDetector.Abstractions.Enums;
 using UaDetector.Abstractions.Models;
 using UaDetector.Models;
+using UaDetector.Utilities;
 
 namespace UaDetector.Parsers.Clients;
 
@@ -26,34 +26,22 @@ internal abstract class ClientParserBase
     protected bool TryParse(
         string userAgent,
         IReadOnlyList<Client> clients,
-        Regex combinedRegex,
+        RegexChunks chunks,
         [NotNullWhen(true)] out ClientInfoInternal? result
     )
     {
-        if (combinedRegex.IsMatch(userAgent))
+        if (!chunks.TryMatch(clients, userAgent, out var client, out var match))
         {
-            foreach (var client in clients)
-            {
-                var match = client.Regex.Match(userAgent);
-
-                if (match.Success)
-                {
-                    result = new ClientInfoInternal
-                    {
-                        Name = ParserExtensions.FormatWithMatch(client.Name, match),
-                        Version = ParserExtensions.BuildVersion(
-                            client.Version,
-                            match,
-                            _versionTruncation
-                        ),
-                    };
-
-                    return true;
-                }
-            }
+            result = null;
+            return false;
         }
 
-        result = null;
-        return false;
+        result = new ClientInfoInternal
+        {
+            Name = ParserExtensions.FormatWithMatch(client.Name, match),
+            Version = ParserExtensions.BuildVersion(client.Version, match, _versionTruncation),
+        };
+
+        return true;
     }
 }

@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
-using System.Text.RegularExpressions;
 using UaDetector.Attributes;
 using UaDetector.Models;
+using UaDetector.Utilities;
 
 namespace UaDetector.Parsers.Devices;
 
@@ -10,8 +10,8 @@ internal sealed partial class ConsoleParser : DeviceParserBase
     [RegexSource("Resources/Devices/consoles.json")]
     private static partial IReadOnlyList<Device> Consoles { get; }
 
-    [CombinedRegex]
-    private static partial Regex CombinedRegex { get; }
+    [RegexChunks]
+    private static partial RegexChunks Chunks { get; }
 
     public override bool TryParse(
         string userAgent,
@@ -19,9 +19,9 @@ internal sealed partial class ConsoleParser : DeviceParserBase
         [NotNullWhen(true)] out DeviceInfoInternal? result
     )
     {
-        if (CombinedRegex.IsMatch(userAgent))
+        if (Chunks.IsMatch(userAgent))
         {
-            TryParse(restoredUserAgent, Consoles, out result);
+            TryParse(restoredUserAgent, Consoles, Chunks, out result);
         }
         else
         {

@@ -18,6 +18,9 @@ public sealed partial class OsParser : IOsParser
     [RegexSource("Resources/operating_systems.json")]
     internal static partial IReadOnlyList<Os> OperatingSystems { get; }
 
+    [RegexChunks]
+    private static partial RegexChunks Chunks { get; }
+
     private const string CacheKeyPrefix = "os";
     private readonly IUaDetectorCache? _cache;
     private readonly UaDetectorOptions _uaDetectorOptions;
@@ -657,21 +660,7 @@ public sealed partial class OsParser : IOsParser
         [NotNullWhen(true)] out CommonOsInfo? result
     )
     {
-        Match? match = null;
-        Os? os = null;
-
-        foreach (var osPattern in OperatingSystems)
-        {
-            match = osPattern.Regex.Match(userAgent);
-
-            if (match.Success)
-            {
-                os = osPattern;
-                break;
-            }
-        }
-
-        if (os is null || match is null || !match.Success)
+        if (!Chunks.TryMatch(OperatingSystems, userAgent, out var os, out var match))
         {
             result = null;
             return false;

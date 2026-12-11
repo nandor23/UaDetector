@@ -1,4 +1,4 @@
 namespace UaDetector.Attributes;
 
 [AttributeUsage(AttributeTargets.Property)]
-internal sealed class CombinedRegexAttribute : Attribute;
+internal sealed class RegexChunksAttribute : Attribute;

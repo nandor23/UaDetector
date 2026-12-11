@@ -6,13 +6,13 @@ using UaDetector.SourceGenerator.Utilities;
 namespace UaDetector.SourceGenerator.Analyzers;
 
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
-public class CombinedRegexAnalyzer : DiagnosticAnalyzer
+public class RegexChunksAnalyzer : DiagnosticAnalyzer
 {
     private static readonly DiagnosticDescriptor MissingRegexSourceDescriptor =
-        DiagnosticDescriptors.CombinedRegexWithoutRegexSource;
+        DiagnosticDescriptors.RegexChunksWithoutRegexSource;
 
     private static readonly DiagnosticDescriptor InvalidTypeDescriptor =
-        DiagnosticDescriptors.CombinedRegexInvalidType;
+        DiagnosticDescriptors.RegexChunksInvalidType;
 
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
         [MissingRegexSourceDescriptor, InvalidTypeDescriptor];
@@ -31,13 +31,13 @@ public class CombinedRegexAnalyzer : DiagnosticAnalyzer
     {
         var propertySymbol = (IPropertySymbol)context.Symbol;
 
-        if (!HasAttribute(propertySymbol, "UaDetector.Attributes.CombinedRegexAttribute"))
+        if (!HasAttribute(propertySymbol, "UaDetector.Attributes.RegexChunksAttribute"))
             return;
 
         var propertyTypeName = propertySymbol.Type.ToDisplayString(
             SymbolDisplayFormat.FullyQualifiedFormat
         );
-        if (propertyTypeName != "global::System.Text.RegularExpressions.Regex")
+        if (propertyTypeName != "global::UaDetector.Utilities.RegexChunks")
         {
             var typeDiagnostic = Diagnostic.Create(
                 InvalidTypeDescriptor,

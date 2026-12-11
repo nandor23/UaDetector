@@ -1,9 +1,9 @@
 using System.Collections.Frozen;
 using System.Diagnostics.CodeAnalysis;
-using System.Text.RegularExpressions;
 using UaDetector.Abstractions.Constants;
 using UaDetector.Attributes;
 using UaDetector.Models;
+using UaDetector.Utilities;
 
 namespace UaDetector.Parsers.Browsers;
 
@@ -12,8 +12,8 @@ internal static partial class EngineParser
     [RegexSource("Resources/Browsers/browser_engines.json")]
     private static partial IReadOnlyList<Engine> Engines { get; }
 
-    [CombinedRegex]
-    private static partial Regex CombinedRegex { get; }
+    [RegexChunks]
+    private static partial RegexChunks Chunks { get; }
 
     internal static readonly FrozenSet<string> EngineNames = new[]
     {
@@ -41,27 +41,7 @@ internal static partial class EngineParser
 
     public static bool TryParse(string userAgent, [NotNullWhen(true)] out string? result)
     {
-        if (!CombinedRegex.IsMatch(userAgent))
-        {
-            result = null;
-            return false;
-        }
-
-        Match? match = null;
-        Engine? engine = null;
-
-        foreach (var browserEngine in Engines)
-        {
-            match = browserEngine.Regex.Match(userAgent);
-
-            if (match.Success)
-            {
-                engine = browserEngine;
-                break;
-            }
-        }
-
-        if (engine is null || match is null || !match.Success)
+        if (!Chunks.TryMatch(Engines, userAgent, out var engine, out var match))
         {
             result = null;
             return false;

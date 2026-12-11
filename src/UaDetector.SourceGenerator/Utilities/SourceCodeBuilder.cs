@@ -8,7 +8,7 @@ public static class SourceCodeBuilder
         RegexSourceProperty property,
         string regexDeclarations,
         string collectionInitializer,
-        string? combinedRegexDeclaration
+        string? regexChunksDeclaration
     )
     {
         var fieldName = $"_{property.PropertyName}";
@@ -28,9 +28,9 @@ public static class SourceCodeBuilder
             """
         );
 
-        if (combinedRegexDeclaration is not null)
+        if (regexChunksDeclaration is not null)
         {
-            sb.AppendLine().Indent().AppendLine($"{combinedRegexDeclaration}");
+            sb.AppendLine().Indent().AppendLine($"{regexChunksDeclaration}");
         }
 
         sb.Unindent().AppendLine("}");

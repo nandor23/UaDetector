@@ -10,6 +10,10 @@ internal sealed partial class NotebookParser : DeviceParserBase
 {
     [RegexSource("Resources/Devices/notebooks.json")]
     private static partial IReadOnlyList<Device> Notebooks { get; }
+
+    [RegexChunks]
+    private static partial RegexChunks Chunks { get; }
+
     private static readonly Regex FbmdRegex;
 
     static NotebookParser()
@@ -25,7 +29,7 @@ internal sealed partial class NotebookParser : DeviceParserBase
     {
         if (FbmdRegex.IsMatch(userAgent))
         {
-            TryParse(restoredUserAgent, Notebooks, out result);
+            TryParse(restoredUserAgent, Notebooks, Chunks, out result);
         }
         else
         {

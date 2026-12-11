@@ -19,6 +19,9 @@ public sealed partial class BrowserParser : IBrowserParser
     [RegexSource("Resources/Browsers/browsers.json")]
     internal static partial IReadOnlyList<Browser> Browsers { get; }
 
+    [RegexChunks]
+    private static partial RegexChunks Chunks { get; }
+
     private const string CacheKeyPrefix = "browser";
     private readonly IUaDetectorCache? _cache;
     private readonly UaDetectorOptions _uaDetectorOptions;
@@ -1024,21 +1027,7 @@ public sealed partial class BrowserParser : IBrowserParser
         [NotNullWhen(true)] out ParsedBrowserInfo? result
     )
     {
-        Match? match = null;
-        Browser? browser = null;
-
-        foreach (var browserEntry in Browsers)
-        {
-            match = browserEntry.Regex.Match(userAgent);
-
-            if (match.Success)
-            {
-                browser = browserEntry;
-                break;
-            }
-        }
-
-        if (browser is null || match is null || !match.Success)
+        if (!Chunks.TryMatch(Browsers, userAgent, out var browser, out var match))
         {
             result = null;
             return false;

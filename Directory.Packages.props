@@ -6,10 +6,10 @@
     <PackageVersion Include="PolySharp" Version="1.17.1" />
   </ItemGroup>
   <ItemGroup Label="Tests">
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
-    <PackageVersion Include="TUnit" Version="1.87.12" />
+    <PackageVersion Include="TUnit" Version="1.91.0" />
   </ItemGroup>
   <ItemGroup Label="Source generator">
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="4.14.0" />
@@ -21,7 +21,7 @@
       Version="1.1.4"
     />
     <!-- Overrides vulnerable transitive version from Microsoft.CodeAnalysis.Analyzer.Testing -->
-    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup Label="Source generator runtime dependencies">
     <PackageVersion Include="System.Text.Json" Version="11.0.0" />
@@ -30,7 +30,7 @@
   <Choose>
     <When Condition="'$(TargetFramework)' == 'net11.0'">
       <ItemGroup>
-        <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="11.0.0" />
+        <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="11.0.1" />
       </ItemGroup>
     </When>
     <When Condition="'$(TargetFramework)' == 'net10.0'">
@@ -46,10 +46,10 @@
       <ItemGroup>
         <PackageVersion
           Include="Microsoft.Extensions.DependencyInjection.Abstractions"
-          Version="11.0.0"
+          Version="11.0.1"
         />
-        <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="11.0.0" />
-        <PackageVersion Include="System.Collections.Immutable" Version="11.0.0" />
+        <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="11.0.1" />
+        <PackageVersion Include="System.Collections.Immutable" Version="11.0.1" />
       </ItemGroup>
     </Otherwise>
   </Choose>

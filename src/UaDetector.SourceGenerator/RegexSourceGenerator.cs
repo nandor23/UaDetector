@@ -26,11 +26,11 @@ public sealed class RegexSourceGenerator : IIncrementalGenerator
             .Where(static m => m is not null)
             .Select(static (m, _) => m!);
 
-        var combinedRegexProvider = context
+        var regexChunksProvider = context
             .SyntaxProvider.ForAttributeWithMetadataName(
-                "UaDetector.Attributes.CombinedRegexAttribute",
+                "UaDetector.Attributes.RegexChunksAttribute",
                 predicate: static (node, _) => node is PropertyDeclarationSyntax,
-                transform: GetCombinedRegexForGeneration
+                transform: GetRegexChunksForGeneration
             )
             .Where(static m => m is not null)
             .Select(static (m, _) => m!);
@@ -51,7 +51,7 @@ public sealed class RegexSourceGenerator : IIncrementalGenerator
 
         context.RegisterSourceOutput(
             regexSourceProvider
-                .Combine(combinedRegexProvider.Collect())
+                .Combine(regexChunksProvider.Collect())
                 .Combine(additionalFiles)
                 .Combine(isLiteMode),
             static (spc, source) =>
@@ -126,7 +126,7 @@ public sealed class RegexSourceGenerator : IIncrementalGenerator
         };
     }
 
-    private static CombinedRegexProperty? GetCombinedRegexForGeneration(
+    private static RegexChunksProperty? GetRegexChunksForGeneration(
         GeneratorAttributeSyntaxContext context,
         CancellationToken cancellationToken
     )
@@ -138,13 +138,13 @@ public sealed class RegexSourceGenerator : IIncrementalGenerator
 
         if (
             propertySymbol.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)
-            != "global::System.Text.RegularExpressions.Regex"
+            != "global::UaDetector.Utilities.RegexChunks"
         )
         {
             return null;
         }
 
-        return new CombinedRegexProperty
+        return new RegexChunksProperty
         {
             PropertyName = propertySymbol.Name,
             ContainingClassFullName = containingClass.ToDisplayString(
@@ -156,7 +156,7 @@ public sealed class RegexSourceGenerator : IIncrementalGenerator
 
     private static void Execute(
         RegexSourceProperty regexSourceProperty,
-        ImmutableArray<CombinedRegexProperty> combinedRegexProperties,
+        ImmutableArray<RegexChunksProperty> regexChunksProperties,
         ImmutableArray<(string Path, string? Json)> additionalFiles,
         bool isLiteMode,
         SourceProductionContext context
@@ -168,7 +168,7 @@ public sealed class RegexSourceGenerator : IIncrementalGenerator
 
         if (json is not null)
         {
-            var combinedRegexProperty = combinedRegexProperties.FirstOrDefault(p =>
+            var regexChunksProperty = regexChunksProperties.FirstOrDefault(p =>
                 p.ContainingClassFullName == regexSourceProperty.ContainingClassFullName
             );
 
@@ -177,7 +177,7 @@ public sealed class RegexSourceGenerator : IIncrementalGenerator
                     isLiteMode,
                     json,
                     regexSourceProperty,
-                    combinedRegexProperty,
+                    regexChunksProperty,
                     out var sourceCode
                 )
             )
@@ -199,7 +199,7 @@ public sealed class RegexSourceGenerator : IIncrementalGenerator
         bool isLiteMode,
         string json,
         RegexSourceProperty regexSourceProperty,
-        CombinedRegexProperty? combinedRegexProperty,
+        RegexChunksProperty? regexChunksProperty,
         [NotNullWhen(true)] out string? result
     )
     {
@@ -209,49 +209,49 @@ public sealed class RegexSourceGenerator : IIncrementalGenerator
                 isLiteMode,
                 json,
                 regexSourceProperty,
-                combinedRegexProperty,
+                regexChunksProperty,
                 out result
             ),
             "global::UaDetector.Models.Browser" => BrowserSourceGenerator.TryGenerate(
                 isLiteMode,
                 json,
                 regexSourceProperty,
-                combinedRegexProperty,
+                regexChunksProperty,
                 out result
             ),
             "global::UaDetector.Models.Engine" => EngineSourceGenerator.TryGenerate(
                 isLiteMode,
                 json,
                 regexSourceProperty,
-                combinedRegexProperty,
+                regexChunksProperty,
                 out result
             ),
             "global::UaDetector.Models.Os" => OsSourceGenerator.TryGenerate(
                 isLiteMode,
                 json,
                 regexSourceProperty,
-                combinedRegexProperty,
+                regexChunksProperty,
                 out result
             ),
             "global::UaDetector.Models.Device" => DeviceGenerator.TryGenerate(
                 isLiteMode,
                 json,
                 regexSourceProperty,
-                combinedRegexProperty,
+                regexChunksProperty,
                 out result
             ),
             "global::UaDetector.Models.Bot" => BotSourceGenerator.TryGenerate(
                 isLiteMode,
                 json,
                 regexSourceProperty,
-                combinedRegexProperty,
+                regexChunksProperty,
                 out result
             ),
             "global::UaDetector.Models.VendorFragment" => VendorFragmentSourceGenerator.TryGenerate(
                 isLiteMode,
                 json,
                 regexSourceProperty,
-                combinedRegexProperty,
+                regexChunksProperty,
                 out result
             ),
             _ => throw new NotSupportedException(

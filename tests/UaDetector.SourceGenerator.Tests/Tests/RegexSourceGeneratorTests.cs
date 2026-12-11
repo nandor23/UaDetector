@@ -6,8 +6,8 @@ namespace UaDetector.SourceGenerator.Tests.Tests;
 
 public class RegexSourceGeneratorTests
 {
-    static string GetSourceCodeWithCombinedRegex(string modelTypeName) => $$"""
-        using System.Text.RegularExpressions;
+    static string GetSourceCodeWithRegexChunks(string modelTypeName) => $$"""
+        using UaDetector.Utilities;
         using System.Collections.Generic;
         using UaDetector.Attributes;
         using UaDetector.Models;
@@ -19,12 +19,12 @@ public class RegexSourceGeneratorTests
             [RegexSource("Resources/regexes.json")]
             internal static partial IReadOnlyList<{{modelTypeName}}> Regexes { get; }
 
-            [CombinedRegex]
-            private static partial Regex CombinedRegex { get; }
+            [RegexChunks]
+            private static partial RegexChunks Chunks { get; }
         }
         """;
 
-    static string GetSourceCodeWithoutCombinedRegex(string modelTypeName) => $$"""
+    static string GetSourceCodeWithoutRegexChunks(string modelTypeName) => $$"""
         using System.Text.RegularExpressions;
         using System.Collections.Generic;
         using UaDetector.Attributes;
@@ -58,18 +58,34 @@ public class RegexSourceGeneratorTests
         }
         """;
 
-    private const string CombinedRegexAttributeCode = """
+    private const string RegexChunksAttributeCode = """
         namespace UaDetector.Attributes;
 
         using System;
 
         [AttributeUsage(AttributeTargets.Property)]
-        internal sealed class CombinedRegexAttribute : Attribute;
+        internal sealed class RegexChunksAttribute : Attribute;
+        """;
+
+    private const string RegexChunksCode = """
+        namespace UaDetector.Utilities;
+
+        using System.Text.RegularExpressions;
+
+        internal sealed class RegexChunks
+        {
+            public RegexChunks(RegexChunk[] chunks) { }
+        }
+
+        internal readonly struct RegexChunk
+        {
+            public RegexChunk(int startIndex, Regex regex) { }
+        }
         """;
 
     [Test]
     [MethodDataSource(nameof(TestData))]
-    public async Task GenerateRegexes_WithCombinedRegex_WhenJsonIsInvalid(
+    public async Task GenerateRegexes_WithRegexChunks_WhenJsonIsInvalid(
         SourceGeneratorTestCase testCase,
         bool isLiteMode
     )
@@ -90,12 +106,17 @@ public class RegexSourceGeneratorTests
 
                 internal static partial global::System.Collections.Generic.IReadOnlyList<global::UaDetector.Models.{{testCase.ModelTypeName}}> Regexes => _Regexes;
 
-                private static readonly global::System.Text.RegularExpressions.Regex _CombinedRegex = 
-                    new global::System.Text.RegularExpressions.Regex(
-                        @"{{RegexBuilder.BuildPattern(testCase.RegexPattern)}}", 
-                        {{GetRegexOptions(isLiteMode)}});
+                private static readonly global::UaDetector.Utilities.RegexChunks _Chunks =
+                    new global::UaDetector.Utilities.RegexChunks(
+                    [
+                        new global::UaDetector.Utilities.RegexChunk(
+                            0,
+                            new global::System.Text.RegularExpressions.Regex(
+                                @"{{RegexBuilder.BuildPattern(testCase.RegexPattern)}}",
+                                {{GetRegexOptions(isLiteMode, separator: " ")}})),
+                    ]);
 
-                private static partial global::System.Text.RegularExpressions.Regex CombinedRegex => _CombinedRegex;
+                private static partial global::UaDetector.Utilities.RegexChunks Chunks => _Chunks;
             }
 
             """;
@@ -107,9 +128,10 @@ public class RegexSourceGeneratorTests
             {
                 Sources =
                 {
-                    GetSourceCodeWithCombinedRegex(testCase.ModelTypeName),
+                    GetSourceCodeWithRegexChunks(testCase.ModelTypeName),
                     RegexSourceAttributeCode,
-                    CombinedRegexAttributeCode,
+                    RegexChunksAttributeCode,
+                    RegexChunksCode,
                 },
                 AdditionalFiles = { ("Resources/regexes.json", testCase.JsonContent) },
                 GeneratedSources =
@@ -129,7 +151,7 @@ public class RegexSourceGeneratorTests
 
     [Test]
     [MethodDataSource(nameof(TestData))]
-    public async Task GenerateRegexes_WithoutCombinedRegex_WhenJsonIsInvalid(
+    public async Task GenerateRegexes_WithoutRegexChunks_WhenJsonIsInvalid(
         SourceGeneratorTestCase testCase,
         bool isLiteMode
     )
@@ -160,7 +182,7 @@ public class RegexSourceGeneratorTests
             {
                 Sources =
                 {
-                    GetSourceCodeWithoutCombinedRegex(testCase.ModelTypeName),
+                    GetSourceCodeWithoutRegexChunks(testCase.ModelTypeName),
                     RegexSourceAttributeCode,
                 },
                 AdditionalFiles = { ("Resources/regexes.json", testCase.JsonContent) },
@@ -193,9 +215,10 @@ public class RegexSourceGeneratorTests
             {
                 Sources =
                 {
-                    GetSourceCodeWithCombinedRegex(testCase.ModelTypeName),
+                    GetSourceCodeWithRegexChunks(testCase.ModelTypeName),
                     RegexSourceAttributeCode,
-                    CombinedRegexAttributeCode,
+                    RegexChunksAttributeCode,
+                    RegexChunksCode,
                 },
                 AdditionalFiles = { ("Resources/regexes.json", testCase.JsonContent[..^1]) },
                 ExpectedDiagnostics = { DiagnosticResult.CompilerError("UAD001") },
@@ -265,8 +288,8 @@ public class RegexSourceGeneratorTests
                         .WithArguments("UaDetector.Parser.Regexes"),
                     DiagnosticResult
                         .CompilerError("CS9248")
-                        .WithSpan(14, 34, 14, 47)
-                        .WithArguments("UaDetector.Parser.CombinedRegex"),
+                        .WithSpan(14, 40, 14, 46)
+                        .WithArguments("UaDetector.Parser.Chunks"),
                 ],
             },
             new()
@@ -341,8 +364,8 @@ public class RegexSourceGeneratorTests
                         .WithArguments("UaDetector.Parser.Regexes"),
                     DiagnosticResult
                         .CompilerError("CS9248")
-                        .WithSpan(14, 34, 14, 47)
-                        .WithArguments("UaDetector.Parser.CombinedRegex"),
+                        .WithSpan(14, 40, 14, 46)
+                        .WithArguments("UaDetector.Parser.Chunks"),
                 ],
             },
             new()
@@ -388,8 +411,8 @@ public class RegexSourceGeneratorTests
                         .WithArguments("UaDetector.Parser.Regexes"),
                     DiagnosticResult
                         .CompilerError("CS9248")
-                        .WithSpan(14, 34, 14, 47)
-                        .WithArguments("UaDetector.Parser.CombinedRegex"),
+                        .WithSpan(14, 40, 14, 46)
+                        .WithArguments("UaDetector.Parser.Chunks"),
                 ],
             },
             new()
@@ -451,8 +474,8 @@ public class RegexSourceGeneratorTests
                         .WithArguments("UaDetector.Parser.Regexes"),
                     DiagnosticResult
                         .CompilerError("CS9248")
-                        .WithSpan(14, 34, 14, 47)
-                        .WithArguments("UaDetector.Parser.CombinedRegex"),
+                        .WithSpan(14, 40, 14, 46)
+                        .WithArguments("UaDetector.Parser.Chunks"),
                 ],
             },
             new()
@@ -524,8 +547,8 @@ public class RegexSourceGeneratorTests
                         .WithArguments("UaDetector.Parser.Regexes"),
                     DiagnosticResult
                         .CompilerError("CS9248")
-                        .WithSpan(14, 34, 14, 47)
-                        .WithArguments("UaDetector.Parser.CombinedRegex"),
+                        .WithSpan(14, 40, 14, 46)
+                        .WithArguments("UaDetector.Parser.Chunks"),
                 ],
             },
             new()
@@ -602,8 +625,8 @@ public class RegexSourceGeneratorTests
                         .WithArguments("UaDetector.Parser.Regexes"),
                     DiagnosticResult
                         .CompilerError("CS9248")
-                        .WithSpan(14, 34, 14, 47)
-                        .WithArguments("UaDetector.Parser.CombinedRegex"),
+                        .WithSpan(14, 40, 14, 46)
+                        .WithArguments("UaDetector.Parser.Chunks"),
                 ],
             },
             new()
@@ -655,8 +678,8 @@ public class RegexSourceGeneratorTests
                         .WithArguments("UaDetector.Parser.Regexes"),
                     DiagnosticResult
                         .CompilerError("CS9248")
-                        .WithSpan(14, 34, 14, 47)
-                        .WithArguments("UaDetector.Parser.CombinedRegex"),
+                        .WithSpan(14, 40, 14, 46)
+                        .WithArguments("UaDetector.Parser.Chunks"),
                 ],
             },
         ];
@@ -681,12 +704,12 @@ public class RegexSourceGeneratorTests
         return string.Join('\n', lines);
     }
 
-    private static string GetRegexOptions(bool isLiteMode)
+    private static string GetRegexOptions(bool isLiteMode, string separator = "\n            ")
     {
         const string ignoreCase = "global::System.Text.RegularExpressions.RegexOptions.IgnoreCase";
         const string compiled = "global::System.Text.RegularExpressions.RegexOptions.Compiled";
 
-        return isLiteMode ? ignoreCase : $"{ignoreCase} |\n            {compiled}";
+        return isLiteMode ? ignoreCase : $"{ignoreCase} |{separator}{compiled}";
     }
 
     public class SourceGeneratorTestCase

@@ -1,9 +1,9 @@
 using System.Diagnostics.CodeAnalysis;
-using System.Text.RegularExpressions;
 using UaDetector.Abstractions.Enums;
 using UaDetector.Abstractions.Models;
 using UaDetector.Attributes;
 using UaDetector.Models;
+using UaDetector.Utilities;
 
 namespace UaDetector.Parsers.Clients;
 
@@ -12,15 +12,15 @@ internal sealed partial class MobileAppParser : ClientParserBase
     [RegexSource("Resources/Clients/mobile_apps.json")]
     internal static partial IReadOnlyList<Client> MobileApps { get; }
 
-    [CombinedRegex]
-    private static partial Regex CombinedRegex { get; }
+    [RegexChunks]
+    private static partial RegexChunks Chunks { get; }
 
     public MobileAppParser(VersionTruncation versionTruncation)
         : base(versionTruncation) { }
 
     public override bool IsClient(string userAgent, ClientHints clientHints)
     {
-        return CombinedRegex.IsMatch(userAgent) || AppHintParser.IsMobileApp(clientHints);
+        return Chunks.IsMatch(userAgent) || AppHintParser.IsMobileApp(clientHints);
     }
 
     public override bool TryParse(
@@ -31,7 +31,7 @@ internal sealed partial class MobileAppParser : ClientParserBase
     {
         result = null;
 
-        TryParse(userAgent, MobileApps, CombinedRegex, out var clientInfo);
+        TryParse(userAgent, MobileApps, Chunks, out var clientInfo);
 
         var name = clientInfo?.Name;
         var version = clientInfo?.Version;
