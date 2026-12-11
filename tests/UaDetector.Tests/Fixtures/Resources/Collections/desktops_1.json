@@ -376,14 +376,10 @@
       "cpuArchitecture": "x64",
       "family": "Windows"
     },
-    "browser": {
-      "name": "Safari",
-      "code": 524,
-      "family": "Safari",
-      "engine": {
-        "name": "WebKit",
-        "version": "537.36"
-      }
+    "client": {
+      "type": 1,
+      "name": "Rockstar Games Launcher",
+      "version": "2.4.0.240"
     },
     "device": {
       "type": 1

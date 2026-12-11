@@ -5192,5 +5192,68 @@
     "device": {
       "type": 3
     }
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Linux; Android 11; SM-G973F Build/RP1A.200720.012; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/95.0.4638.74 Mobile Safari/537.36 [FBAN/AudienceNetworkForAndroid;FBSN/Android;FBSV/11;FBAB/com.dopuz.klotski.riddle;FBAV/5.1701;FBBV/51701;FBVS/6.7.0;FBLC/en_GB]",
+    "os": {
+      "name": "Android",
+      "code": 2,
+      "version": "11",
+      "family": "Android"
+    },
+    "client": {
+      "type": 1,
+      "name": "Numpuz: Classic Number Games"
+    },
+    "device": {
+      "type": 2,
+      "model": "Galaxy S10",
+      "brand": {
+        "name": "Samsung",
+        "code": 1497
+      }
+    }
+  },
+  {
+    "userAgent": "Mozilla/5 (iPad; CPU OS 18 like Mac OS X) AppleWebKit/605 (KHTML, like Gecko) Mobile/15E148 [FBAB/com.itwcalculator.calculatorforipadfree]",
+    "os": {
+      "name": "iPadOS",
+      "code": 58,
+      "version": "18",
+      "family": "iOS"
+    },
+    "client": {
+      "type": 1,
+      "name": "Calculator Math Solver"
+    },
+    "device": {
+      "type": 3,
+      "model": "iPad",
+      "brand": {
+        "name": "Apple",
+        "code": 98
+      }
+    }
+  },
+  {
+    "userAgent": "Mozilla/5 (iPhone; CPU iPhone OS 18 like Mac OS X) AppleWebKit/605 (KHTML, like Gecko) Mobile/15E148 [FBAB/puzzle.yarn.fever.unravel.puzzle]",
+    "os": {
+      "name": "iOS",
+      "code": 183,
+      "version": "18",
+      "family": "iOS"
+    },
+    "client": {
+      "type": 1,
+      "name": "Yarn Fever! Unravel Puzzle"
+    },
+    "device": {
+      "type": 2,
+      "model": "iPhone",
+      "brand": {
+        "name": "Apple",
+        "code": 98
+      }
+    }
   }
 ]

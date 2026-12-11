@@ -733,7 +733,7 @@ public sealed partial class OsParser : IOsParser
         [NotNullWhen(true)] out OsInfo? result
     )
     {
-        var clientHints = ClientHints.Create(headers);
+        var clientHints = ParserExtensions.CreateClientHints(userAgent, headers);
 
         if (!_uaDetectorOptions.DisableBotDetection && _botParser.IsBot(userAgent))
         {

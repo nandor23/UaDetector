@@ -400,7 +400,11 @@ public sealed class UaDetector : IUaDetector
         }
 
         // Devices running iOS >= 13.0 are assumed to be a iPhone phablet
-        if (deviceType is null && os?.Name == OsNames.IOs && VersionComparer.IsGreaterThanOrEqual(os.Version, "13.0"))
+        if (
+            deviceType is null
+            && os?.Name == OsNames.IOs
+            && VersionComparer.IsGreaterThanOrEqual(os.Version, "13.0")
+        )
         {
             deviceType = DeviceType.Phablet;
 
@@ -490,7 +494,7 @@ public sealed class UaDetector : IUaDetector
             return false;
         }
 
-        var clientHints = ClientHints.Create(headers);
+        var clientHints = ParserExtensions.CreateClientHints(userAgent, headers);
 
         if (
             !ParserExtensions.TryRestoreUserAgent(userAgent, clientHints, out var restoredUserAgent)

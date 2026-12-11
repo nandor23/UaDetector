@@ -22,6 +22,11 @@ internal static class ParserExtensions
         RegexOptions.Compiled
     );
 
+    private static readonly Regex FacebookAppBundleRegex = new(
+        "FBAB/([a-z0-9.]+)",
+        RegexOptions.IgnoreCase | RegexOptions.Compiled
+    );
+
     private static readonly Regex DesktopFragmentMatchRegex = RegexBuilder.BuildRegex(
         "(?:Windows (?:NT|IoT)|X11; (?:Linux|CrOS) x86_64|Macintosh; Intel Mac OS X)"
     );
@@ -50,6 +55,28 @@ internal static class ParserExtensions
     {
         return DesktopFragmentMatchRegex.IsMatch(userAgent)
             && !DesktopFragmentExclusionRegex.IsMatch(userAgent);
+    }
+
+    public static ClientHints CreateClientHints(
+        string userAgent,
+        IDictionary<string, string?> headers
+    )
+    {
+        var clientHints = ClientHints.Create(headers);
+
+        if (clientHints.App is { Length: > 0 })
+        {
+            return clientHints;
+        }
+
+        // Build client hints from user agent if Facebook in-app browser detected
+        var match = FacebookAppBundleRegex.Match(userAgent);
+
+        return match.Success
+            ? ClientHints.Create(
+                new Dictionary<string, string?> { ["x-requested-with"] = match.Groups[1].Value }
+            )
+            : clientHints;
     }
 
     public static bool TryRestoreUserAgent(

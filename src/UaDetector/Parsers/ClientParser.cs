@@ -47,7 +47,7 @@ public sealed class ClientParser : IClientParser
             return false;
         }
 
-        var clientHints = ClientHints.Create(headers);
+        var clientHints = ParserExtensions.CreateClientHints(userAgent, headers);
 
         if (_cache is null)
         {
