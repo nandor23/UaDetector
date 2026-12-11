@@ -151,6 +151,27 @@ public class UaDetectorTests
     }
 
     [Test]
+    public void TryParse_WhenBotSendsMobileClientHints_ShouldNotDetectMobileDevice()
+    {
+        var uaDetector = new UaDetector();
+        var userAgent =
+            "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.7204.183 Mobile Safari/537.36 (compatible; GoogleOther)";
+        var headers = new Dictionary<string, string?>
+        {
+            ["Sec-CH-UA"] =
+                "\"Not)A;Brand\";v=\"99\", \"Google Chrome\";v=\"138\", \"Chromium\";v=\"138\"",
+            ["Sec-CH-UA-Platform"] = "Android",
+            ["Sec-CH-UA-Mobile"] = "?1",
+        };
+
+        uaDetector.TryParse(userAgent, headers, out var result).ShouldBeTrue();
+        result.ShouldNotBeNull();
+        result.Bot.ShouldNotBeNull();
+        ClientHints.Create(headers).IsMobile.ShouldBeTrue();
+        result.Device.ShouldBeNull();
+    }
+
+    [Test]
     public void TryParse_WhenCacheProvided_ShouldStoreResultInCache()
     {
         const string userAgent =
