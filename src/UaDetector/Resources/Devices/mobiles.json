@@ -2946,6 +2946,11 @@
         "name": "iPhone 18 Pro"
       },
       {
+        "regex": "(?:MDCR_|ICRU_|Apple-)?iPh(?:one)?19[C,_]4|(?:iPhone[ _]?Duo)(?:[);/ ]|$)",
+        "type": 11,
+        "name": "iPhone Duo"
+      },
+      {
         "regex": "(?:MDCR_|ICRU_|Apple-)?iPad1[C,_]1",
         "type": 3,
         "name": "iPad"
@@ -26343,7 +26348,7 @@
     "type": 2,
     "modelVariants": [
       {
-        "regex": "Cedar#CT8",
+        "regex": "Cedar\\#CT8",
         "type": 3,
         "name": "CT8"
       }
@@ -41332,7 +41337,7 @@
         "name": "G101-OG"
       },
       {
-        "regex": "SANTIN[ _][#]?(Dante|Candy U7|Armor(?: 2)?|YSL-Y7|ANT\\.W|N[13]|JS|S6|V9(?:[ _]Pro)?|Life Shine|ovvi|D|11 XS Max|SHUGUO)(?:[);/ ]|$)",
+        "regex": "SANTIN[ _]\\#?(Dante|Candy U7|Armor(?: 2)?|YSL-Y7|ANT\\.W|N[13]|JS|S6|V9(?:[ _]Pro)?|Life Shine|ovvi|D|11 XS Max|SHUGUO)(?:[);/ ]|$)",
         "name": "$1"
       },
       {
@@ -41340,7 +41345,7 @@
         "name": "$1"
       },
       {
-        "regex": "Santin[ _#]?([^;/)]+)(?: Build|[;)])",
+        "regex": "Santin[ _\\#]?([^;/)]+)(?: Build|[;)])",
         "name": "$1"
       }
     ]
