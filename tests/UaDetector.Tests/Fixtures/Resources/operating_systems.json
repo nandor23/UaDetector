@@ -7960,6 +7960,33 @@
     }
   },
   {
+    "userAgent": "mobile.meerkat.ios/12.43.10739 (release) CFNetwork/1.0 iOS/27.0.1",
+    "os": {
+      "name": "iOS",
+      "code": 183,
+      "version": "27.0.1",
+      "family": "iOS"
+    }
+  },
+  {
+    "userAgent": "mobile.meerkat.ios/12.43.10739 (release) iOS,27.0.1",
+    "os": {
+      "name": "iOS",
+      "code": 183,
+      "version": "27.0.1",
+      "family": "iOS"
+    }
+  },
+  {
+    "userAgent": "mobile.meerkat.ios/19.2 (release) CFNetwork/3860.200.71 Darwin/25.0.0",
+    "os": {
+      "name": "iOS",
+      "code": 183,
+      "version": "26.0",
+      "family": "iOS"
+    }
+  },
+  {
     "userAgent": "curl/7.8 (i386-redhat-linux-gnu) libcurl/7.8",
     "os": {
       "name": "Red Hat",
