@@ -1899,8 +1899,8 @@
   },
   {
     "regex": "Qwantify|Qwantbot",
-    "name": "Qwantbot",
-    "category": 4,
+    "name": "Search bot",
+    "category": 1,
     "url": "https://help.qwant.com/bot/",
     "producer": {
       "name": "Qwant Corporation",
