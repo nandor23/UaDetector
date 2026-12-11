@@ -7554,91 +7554,6 @@
     }
   },
   {
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/19601.1.17.1 (KHTML, like Gecko) Mobile/23A344 Instagram 335.0.8.11.121 (iPhone18,1; iOS 19_0; ru_RU; ru; scale=3.00; 1170x2532; 320361397) NW/3",
-    "os": {
-      "name": "iOS",
-      "code": 183,
-      "version": "26.0",
-      "family": "iOS"
-    },
-    "client": {
-      "type": 1,
-      "name": "Instagram",
-      "version": "335.0.8.11.121"
-    },
-    "device": {
-      "type": 11,
-      "model": "iPhone 17 Pro",
-      "brand": {
-        "name": "Apple",
-        "code": 98
-      }
-    }
-  },
-  {
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) WebKit/8612 (KHTML, like Gecko) Mobile/23A344 [FBAN/FBIOS;FBDV/iPhone18,2;FBMD/iPhone;FBSN/iOS;FBSV/19.0;FBSS/3;FBID/phone;FBLC/it_IT;FBOP/5]",
-    "os": {
-      "name": "iOS",
-      "code": 183,
-      "version": "26.0",
-      "family": "iOS"
-    },
-    "client": {
-      "type": 1,
-      "name": "Facebook"
-    },
-    "device": {
-      "type": 11,
-      "model": "iPhone 17 Pro Max",
-      "brand": {
-        "name": "Apple",
-        "code": 98
-      }
-    }
-  },
-  {
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) WebKit/8612 (KHTML, like Gecko) Mobile/23A344 [FBAN/FBIOS;FBDV/iPhone18,3;FBMD/iPhone;FBSN/iOS;FBSV/19.0;FBSS/3;FBID/phone;FBLC/it_IT;FBOP/5]",
-    "os": {
-      "name": "iOS",
-      "code": 183,
-      "version": "26.0",
-      "family": "iOS"
-    },
-    "client": {
-      "type": 1,
-      "name": "Facebook"
-    },
-    "device": {
-      "type": 11,
-      "model": "iPhone 17",
-      "brand": {
-        "name": "Apple",
-        "code": 98
-      }
-    }
-  },
-  {
-    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) WebKit/8612 (KHTML, like Gecko) Mobile/23A344 [FBAN/FBIOS;FBDV/iPhone18,4;FBMD/iPhone;FBSN/iOS;FBSV/19.0;FBSS/3;FBID/phone;FBLC/ru_RU;FBOP/5]",
-    "os": {
-      "name": "iOS",
-      "code": 183,
-      "version": "26.0",
-      "family": "iOS"
-    },
-    "client": {
-      "type": 1,
-      "name": "Facebook"
-    },
-    "device": {
-      "type": 11,
-      "model": "iPhone Air",
-      "brand": {
-        "name": "Apple",
-        "code": 98
-      }
-    }
-  },
-  {
     "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36",
     "headers": {
       "Sec-CH-UA-Platform": "Android",
@@ -11873,33 +11788,6 @@
     }
   },
   {
-    "userAgent": "Mozilla/5.0 (Linux; arm_64; Android 11; M2104K10AC) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.131 YaApp_Android/21.80.1 YaSearchBrowser/21.80.1 BroPP/1.0 SA/3 Mobile Safari/537.36",
-    "os": {
-      "name": "Android",
-      "code": 2,
-      "version": "11",
-      "cpuArchitecture": "ARM",
-      "family": "Android"
-    },
-    "browser": {
-      "name": "Yandex Browser",
-      "code": 654,
-      "version": "21.80.1",
-      "engine": {
-        "name": "Blink",
-        "version": "92.0.4515.131"
-      }
-    },
-    "device": {
-      "type": 11,
-      "model": "Redmi Note 10 Pro",
-      "brand": {
-        "name": "Xiaomi",
-        "code": 1974
-      }
-    }
-  },
-  {
     "userAgent": "Mozilla/5.0 (Linux; Android 12; moto g play - 2023) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Mobile Safari/537.36",
     "os": {
       "name": "Android",
@@ -12809,28 +12697,6 @@
       "brand": {
         "name": "Samsung",
         "code": 1497
-      }
-    }
-  },
-  {
-    "userAgent": "Mozilla/5.0 (iPhone; U; CPU iPhone OS 13.3.1; en_US; ) AppleWebKit/0.0 (KHTML, like Gecko) Version/0.0; GmmClient:google_ios/com.google.Maps/5.38.8/Mobile/ios:iPhone10,2/iOS-AppStore comdirect/1.0 (appVersion:20.3.0;deviceName:apple iphone;deviceType:mobile)",
-    "os": {
-      "name": "iOS",
-      "code": 183,
-      "version": "13.3.1",
-      "family": "iOS"
-    },
-    "client": {
-      "type": 1,
-      "name": "Google Maps",
-      "version": "5.38.8"
-    },
-    "device": {
-      "type": 11,
-      "model": "iPhone 8 Plus",
-      "brand": {
-        "name": "Apple",
-        "code": 98
       }
     }
   },
