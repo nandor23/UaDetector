@@ -13,7 +13,7 @@ public static class VendorFragmentSourceGenerator
         bool isLiteMode,
         string json,
         RegexSourceProperty regexSourceProperty,
-        CombinedRegexProperty? combinedRegexProperty,
+        RegexChunksProperty? regexChunksProperty,
         [NotNullWhen(true)] out string? result
     )
     {
@@ -25,13 +25,12 @@ public static class VendorFragmentSourceGenerator
         var regexDeclarations = GenerateRegexDeclarations(list.Value, isLiteMode);
         var collectionInitializer = GenerateCollectionInitializer(list.Value, regexSourceProperty);
 
-        var combinedRegexDeclaration = RegexBuilder.BuildCombinedRegexFieldDeclaration(
-            combinedRegexProperty,
-            string.Join(
-                "|",
-                list.Value.Reverse()
-                    .SelectMany(x =>
-                        x.Regexes.Select(regex => $"{regex}{regexSourceProperty.RegexSuffix}")
+        var regexChunksDeclaration = RegexBuilder.BuildRegexChunksFieldDeclaration(
+            regexChunksProperty,
+            list.Value.SelectMany(
+                (rule, index) =>
+                    rule.Regexes.Select(regex =>
+                        (index, $"{regex}{regexSourceProperty.RegexSuffix}")
                     )
             ),
             isLiteMode
@@ -41,7 +40,7 @@ public static class VendorFragmentSourceGenerator
             regexSourceProperty,
             regexDeclarations,
             collectionInitializer,
-            combinedRegexDeclaration
+            regexChunksDeclaration
         );
 
         return true;

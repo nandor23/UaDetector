@@ -11,6 +11,10 @@ internal sealed partial class ShellTvParser : DeviceParserBase
 {
     [RegexSource("Resources/Devices/shell_televisions.json")]
     private static partial IReadOnlyList<Device> ShellTelevisions { get; }
+
+    [RegexChunks]
+    private static partial RegexChunks Chunks { get; }
+
     internal static readonly Regex ShellTvRegex;
 
     static ShellTvParser()
@@ -26,7 +30,7 @@ internal sealed partial class ShellTvParser : DeviceParserBase
     {
         if (ShellTvRegex.IsMatch(userAgent))
         {
-            if (!TryParse(restoredUserAgent, ShellTelevisions, out result))
+            if (!TryParse(restoredUserAgent, ShellTelevisions, Chunks, out result))
             {
                 result = new DeviceInfoInternal
                 {

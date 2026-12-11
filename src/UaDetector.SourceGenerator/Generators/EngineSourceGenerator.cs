@@ -13,7 +13,7 @@ public static class EngineSourceGenerator
         bool isLiteMode,
         string json,
         RegexSourceProperty regexSourceProperty,
-        CombinedRegexProperty? combinedRegexProperty,
+        RegexChunksProperty? regexChunksProperty,
         [NotNullWhen(true)] out string? result
     )
     {
@@ -26,9 +26,9 @@ public static class EngineSourceGenerator
         var regexDeclarations = GenerateRegexDeclarations(list.Value, isLiteMode);
         var collectionInitializer = GenerateCollectionInitializer(list.Value, regexSourceProperty);
 
-        var combinedRegexDeclaration = RegexBuilder.BuildCombinedRegexFieldDeclaration(
-            combinedRegexProperty,
-            string.Join("|", list.Value.Reverse().Select(x => x.Regex)),
+        var regexChunksDeclaration = RegexBuilder.BuildRegexChunksFieldDeclaration(
+            regexChunksProperty,
+            list.Value.Select((rule, index) => (index, rule.Regex)),
             isLiteMode
         );
 
@@ -36,7 +36,7 @@ public static class EngineSourceGenerator
             regexSourceProperty,
             regexDeclarations,
             collectionInitializer,
-            combinedRegexDeclaration
+            regexChunksDeclaration
         );
 
         return true;

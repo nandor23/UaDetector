@@ -11,6 +11,10 @@ internal sealed partial class HbbTvParser : DeviceParserBase
 {
     [RegexSource("Resources/Devices/televisions.json")]
     private static partial IReadOnlyList<Device> Televisions { get; }
+
+    [RegexChunks]
+    private static partial RegexChunks Chunks { get; }
+
     internal static readonly Regex HbbTvRegex;
 
     static HbbTvParser()
@@ -26,7 +30,7 @@ internal sealed partial class HbbTvParser : DeviceParserBase
     {
         if (HbbTvRegex.IsMatch(userAgent))
         {
-            if (!TryParse(restoredUserAgent, Televisions, out result))
+            if (!TryParse(restoredUserAgent, Televisions, Chunks, out result))
             {
                 result = new DeviceInfoInternal
                 {

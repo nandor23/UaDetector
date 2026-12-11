@@ -3,7 +3,7 @@ using UaDetector.SourceGenerator.Analyzers;
 
 namespace UaDetector.SourceGenerator.Tests.Tests.Analyzers;
 
-public class CombinedRegexAnalyzerTests
+public class RegexChunksAnalyzerTests
 {
     [Test]
     public async Task ReportDiagnostic_WhenRegexSourceAttributeIsMissing()
@@ -11,14 +11,14 @@ public class CombinedRegexAnalyzerTests
         const string sourceCode = """
             using System.Collections.Frozen;
             using UaDetector.Attributes;
-            using System.Text.RegularExpressions;
+            using UaDetector.Utilities;
 
             namespace UaDetector;
 
             internal static partial class Parser
             {
-                [CombinedRegex]
-                private static partial Regex CombinedRegex { get; }
+                [RegexChunks]
+                private static partial RegexChunks Chunks { get; }
             }
             """;
 
@@ -28,21 +28,27 @@ public class CombinedRegexAnalyzerTests
             using System;
 
             [AttributeUsage(AttributeTargets.Property)]
-            internal sealed class CombinedRegexAttribute : Attribute;
+            internal sealed class RegexChunksAttribute : Attribute;
             """;
 
-        var test = new Helpers.AnalyzerTest<CombinedRegexAnalyzer>
+        const string regexChunksCode = """
+            namespace UaDetector.Utilities;
+
+            internal sealed class RegexChunks;
+            """;
+
+        var test = new Helpers.AnalyzerTest<RegexChunksAnalyzer>
         {
             TestState =
             {
-                Sources = { sourceCode, attributeCode },
+                Sources = { sourceCode, attributeCode, regexChunksCode },
                 ExpectedDiagnostics =
                 {
                     DiagnosticResult
                         .CompilerError("CS9248")
-                        .WithSpan(10, 34, 10, 47)
-                        .WithArguments("UaDetector.Parser.CombinedRegex"),
-                    DiagnosticResult.CompilerError("UAD004").WithSpan(10, 34, 10, 47),
+                        .WithSpan(10, 40, 10, 46)
+                        .WithArguments("UaDetector.Parser.Chunks"),
+                    DiagnosticResult.CompilerError("UAD004").WithSpan(10, 40, 10, 46),
                 },
             },
         };

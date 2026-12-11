@@ -1,9 +1,9 @@
 using System.Diagnostics.CodeAnalysis;
-using System.Text.RegularExpressions;
 using UaDetector.Abstractions;
 using UaDetector.Abstractions.Models;
 using UaDetector.Attributes;
 using UaDetector.Models;
+using UaDetector.Utilities;
 
 namespace UaDetector.Parsers;
 
@@ -12,8 +12,8 @@ public sealed partial class BotParser : IBotParser
     [RegexSource("Resources/bots.json")]
     internal static partial IReadOnlyList<Bot> Bots { get; }
 
-    [CombinedRegex]
-    private static partial Regex CombinedRegex { get; }
+    [RegexChunks]
+    private static partial RegexChunks Chunks { get; }
 
     private const string ParseCacheKeyPrefix = "bot";
     private const string IsBotCacheKeyPrefix = "isbot";
@@ -45,42 +45,32 @@ public sealed partial class BotParser : IBotParser
 
     private static bool TryParseUncached(string userAgent, [NotNullWhen(true)] out BotInfo? result)
     {
-        if (CombinedRegex.IsMatch(userAgent))
+        if (!Chunks.TryMatch(Bots, userAgent, out var bot, out var match))
         {
-            foreach (var bot in Bots)
-            {
-                var match = bot.Regex.Match(userAgent);
-
-                if (!match.Success)
-                {
-                    continue;
-                }
-
-                result = new BotInfo
-                {
-                    Name = !string.IsNullOrEmpty(bot.Name)
-                        ? ParserExtensions.FormatWithMatch(bot.Name, match)
-                        : bot.Name,
-                    Category = bot.Category,
-                    Url = bot.Url,
-                    Producer = bot.Producer is null
-                        ? null
-                        : new ProducerInfo { Name = bot.Producer?.Name, Url = bot.Producer?.Url },
-                };
-
-                return true;
-            }
+            result = null;
+            return false;
         }
 
-        result = null;
-        return false;
+        result = new BotInfo
+        {
+            Name = !string.IsNullOrEmpty(bot.Name)
+                ? ParserExtensions.FormatWithMatch(bot.Name, match)
+                : bot.Name,
+            Category = bot.Category,
+            Url = bot.Url,
+            Producer = bot.Producer is null
+                ? null
+                : new ProducerInfo { Name = bot.Producer?.Name, Url = bot.Producer?.Url },
+        };
+
+        return true;
     }
 
     public bool IsBot(string userAgent)
     {
         if (_cache is null)
         {
-            return CombinedRegex.IsMatch(userAgent);
+            return Chunks.IsMatch(userAgent);
         }
 
         var cacheKey = $"{IsBotCacheKeyPrefix}:{userAgent}";
@@ -90,7 +80,7 @@ public sealed partial class BotParser : IBotParser
             return result;
         }
 
-        result = CombinedRegex.IsMatch(userAgent);
+        result = Chunks.IsMatch(userAgent);
         _cache.Set(cacheKey, result);
         return result;
     }

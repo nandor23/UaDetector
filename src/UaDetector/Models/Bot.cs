@@ -3,7 +3,7 @@ using UaDetector.Abstractions.Enums;
 
 namespace UaDetector.Models;
 
-internal sealed class Bot
+internal sealed class Bot : IRegexRule
 {
     public required Regex Regex { get; init; }
     public required string Name { get; init; }

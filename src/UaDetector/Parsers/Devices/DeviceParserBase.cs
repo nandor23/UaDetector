@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using UaDetector.Abstractions.Enums;
 using UaDetector.Models;
 using UaDetector.Registries;
+using UaDetector.Utilities;
 
 namespace UaDetector.Parsers.Devices;
 
@@ -24,41 +25,27 @@ internal abstract class DeviceParserBase
 
     protected static bool TryParse(
         string userAgent,
-        IEnumerable<Device> devices,
+        IReadOnlyList<Device> devices,
+        RegexChunks chunks,
         [NotNullWhen(true)] out DeviceInfoInternal? result
     )
     {
-        string? brand = null;
-        Match? match = null;
-        Device? matchedDevice = null;
-
-        foreach (var device in devices)
-        {
-            match = device.Regex.Match(userAgent);
-
-            if (match.Success)
-            {
-                brand = device.Brand;
-                matchedDevice = device;
-                break;
-            }
-        }
-
-        if (match is null || !match.Success)
+        if (!chunks.TryMatch(devices, userAgent, out var matchedDevice, out var match))
         {
             result = null;
             return false;
         }
 
-        DeviceType? type = matchedDevice?.Type;
+        string? brand = matchedDevice.Brand;
+        DeviceType? type = matchedDevice.Type;
         string? model = null;
 
-        if (matchedDevice?.Model?.Length > 0)
+        if (matchedDevice.Model?.Length > 0)
         {
             model = BuildModel(matchedDevice.Model, match);
         }
 
-        if (matchedDevice?.ModelVariants is not null)
+        if (matchedDevice.ModelVariants is not null)
         {
             Match? modelMatch = null;
             DeviceModel? deviceModel = null;

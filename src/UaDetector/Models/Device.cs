@@ -3,7 +3,7 @@ using UaDetector.Abstractions.Enums;
 
 namespace UaDetector.Models;
 
-internal sealed class Device
+internal sealed class Device : IRegexRule
 {
     public required Regex Regex { get; init; }
     public required string Brand { get; init; }

@@ -31,19 +31,19 @@ public static class DiagnosticDescriptors
         isEnabledByDefault: true
     );
 
-    public static readonly DiagnosticDescriptor CombinedRegexWithoutRegexSource = new(
+    public static readonly DiagnosticDescriptor RegexChunksWithoutRegexSource = new(
         id: "UAD004",
-        title: "CombinedRegexAttribute requires RegexSourceAttribute in same file",
-        messageFormat: "[CombinedRegex] cannot be used unless a [RegexSource] exists in the same file",
+        title: "RegexChunksAttribute requires RegexSourceAttribute in same file",
+        messageFormat: "[RegexChunks] cannot be used unless a [RegexSource] exists in the same file",
         category: "UaDetector.SourceGenerator",
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true
     );
 
-    public static readonly DiagnosticDescriptor CombinedRegexInvalidType = new(
+    public static readonly DiagnosticDescriptor RegexChunksInvalidType = new(
         id: "UAD005",
-        title: "CombinedRegexAttribute must be applied to a property of type Regex",
-        messageFormat: "[CombinedRegex] can only be used on properties of type Regex",
+        title: "RegexChunksAttribute must be applied to a property of type RegexChunks",
+        messageFormat: "[RegexChunks] can only be used on properties of type RegexChunks",
         category: "Usage",
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true
