@@ -238,12 +238,13 @@ than UaDetector while maintaining the same functionality at the cost of parsing 
 
 ### Library Comparison
 
-| Method             | Mean       | Error     | StdDev    | Ratio |  Allocated | Alloc Ratio |
-|--------------------|-----------:|----------:|----------:|------:|-----------:|------------:|
-| UAParser           |   345.9 us |   6.66 us |   7.13 us |  0.13 |   36.17 KB |       18.07 |
-| UaDetector         | 2,635.1 us |  51.19 us |  50.27 us |  1.00 |       2 KB |        1.00 |
-| UaDetector.Lite    | 7,795.6 us | 154.42 us | 231.12 us |  2.96 |       2 KB |        1.00 |
-| DeviceDetector.NET | 8,009.2 us | 153.57 us | 176.85 us |  3.04 | 5883.39 KB |    2,940.26 |
+| Method          | Mean       | Error    | StdDev   | Ratio  | Allocated | Alloc Ratio |
+|------------------- |-----------:|---------:|---------:|------:|----------:|------------:|
+| UAParser  |   354.0 us |  1.89 us |  1.67 us |  0.41 |  36.08 KB |       18.25 |
+| UaDetector          |   863.0 us |  6.96 us |  6.17 us |  1.00 |  1.98 KB |        1.00 |
+| UaDetector.Lite   | 2,564.9 us | 31.21 us | 27.67 us |  2.97 |   1.98 KB |        1.00 |
+| DeviceDetector.NET | 2,047.5 us | 23.50 us | 20.83 us |  2.37 | 352.94 KB |      178.48 |
+
 
 ### Individual Parser Performance
 
