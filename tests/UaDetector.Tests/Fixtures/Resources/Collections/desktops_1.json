@@ -384,5 +384,50 @@
     "device": {
       "type": 1
     }
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; Valve Steam GameOverlay/default/1792618285) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
+    "os": {
+      "name": "Windows",
+      "code": 171,
+      "version": "10",
+      "cpuArchitecture": "x64",
+      "family": "Windows"
+    },
+    "browser": {
+      "name": "Steam In-Game Overlay",
+      "code": 573,
+      "family": "Chrome",
+      "engine": {
+        "name": "Blink",
+        "version": "126.0.6478.183"
+      }
+    },
+    "device": {
+      "type": 1
+    }
+  },
+  {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; Valve Steam Client/default/1792618285) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.183 Safari/537.36",
+    "os": {
+      "name": "Windows",
+      "code": 171,
+      "version": "10",
+      "cpuArchitecture": "x64",
+      "family": "Windows"
+    },
+    "browser": {
+      "name": "Chrome",
+      "code": 138,
+      "version": "126.0.6478.183",
+      "family": "Chrome",
+      "engine": {
+        "name": "Blink",
+        "version": "126.0.6478.183"
+      }
+    },
+    "device": {
+      "type": 1
+    }
   }
 ]
