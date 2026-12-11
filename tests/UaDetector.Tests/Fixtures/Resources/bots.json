@@ -14243,5 +14243,29 @@
         "url": "https://techwarrior.co.za/"
       }
     }
+  },
+  {
+    "userAgent": "EnfiladeBot/1.0 (+https://enfilade.guide/en/about-our-crawler)",
+    "bot": {
+      "name": "EnfiladeBot",
+      "category": 4,
+      "url": "https://enfilade.guide/en/about-our-crawler",
+      "producer": {
+        "name": "Enfilade",
+        "url": "https://enfilade.guide/"
+      }
+    }
+  },
+  {
+    "userAgent": "EnfiladeBot/1.0 (+https://enfilade.guide/fr/a-propos-du-robot)",
+    "bot": {
+      "name": "EnfiladeBot",
+      "category": 4,
+      "url": "https://enfilade.guide/en/about-our-crawler",
+      "producer": {
+        "name": "Enfilade",
+        "url": "https://enfilade.guide/"
+      }
+    }
   }
 ]
