@@ -1900,7 +1900,7 @@
   {
     "regex": "Qwantify|Qwantbot",
     "name": "Qwantbot",
-    "category": 4,
+    "category": 1,
     "url": "https://help.qwant.com/bot/",
     "producer": {
       "name": "Qwant Corporation",
