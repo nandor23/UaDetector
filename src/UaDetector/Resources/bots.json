@@ -2970,6 +2970,16 @@
     "name": "NetResearchServer"
   },
   {
+    "regex": "ScooterZA",
+    "name": "ScooterZA",
+    "category": 4,
+    "url": "https://techwarrior.co.za/scooterza/",
+    "producer": {
+      "name": "Tech Warrior",
+      "url": "https://techwarrior.co.za/"
+    }
+  },
+  {
     "regex": "scooter",
     "name": "Scooter"
   },

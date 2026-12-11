@@ -14231,5 +14231,17 @@
         "url": "https://tunein.com/"
       }
     }
+  },
+  {
+    "userAgent": "Mozilla/5.0 (compatible; ScooterZA/1.0; +https://techwarrior.co.za/scooterza/)",
+    "bot": {
+      "name": "ScooterZA",
+      "category": 4,
+      "url": "https://techwarrior.co.za/scooterza/",
+      "producer": {
+        "name": "Tech Warrior",
+        "url": "https://techwarrior.co.za/"
+      }
+    }
   }
 ]
