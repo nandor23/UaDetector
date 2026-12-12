@@ -747,6 +747,7 @@ public class BrowserCodeTests
             { BrowserCode.MullvadBrowser, 724 },
             { BrowserCode.Stadium, 725 },
             { BrowserCode.TeakBrowser, 726 },
+            { BrowserCode.NortonNeo, 727 },
         };
 
         expectedValues.Count.ShouldBe(Enum.GetValues<BrowserCode>().Length);

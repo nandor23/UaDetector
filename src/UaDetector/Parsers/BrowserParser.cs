@@ -413,6 +413,7 @@ public sealed partial class BrowserParser : IBrowserParser
                     BrowserCode.Startpage,
                     BrowserCode.SpeedBrowser360,
                     BrowserCode.Fulldive,
+                    BrowserCode.NortonNeo,
                 }.ToFrozenSet()
             },
             {
@@ -774,8 +775,9 @@ public sealed partial class BrowserParser : IBrowserParser
             { BrowserNames.DuckDuckGoPrivacyBrowser, new[] { "DuckDuckGo" }.ToFrozenSet() },
             { BrowserNames.EdgeWebView, new[] { "Microsoft Edge WebView2" }.ToFrozenSet() },
             { BrowserNames.MiBrowser, new[] { "Miui Browser", "XiaoMiBrowser" }.ToFrozenSet() },
-            { BrowserNames.MicrosoftEdge, new[] { "Edge" }.ToFrozenSet() },
+            { BrowserNames.MicrosoftEdge, new[] { "Edge", "Copilot" }.ToFrozenSet() },
             { BrowserNames.NortonPrivateBrowser, new[] { "Norton Secure Browser" }.ToFrozenSet() },
+            { BrowserNames.NortonNeo, new[] { "Neo" }.ToFrozenSet() },
             { BrowserNames.OperaGx, new[] { "Opera GX Android" }.ToFrozenSet() },
             { BrowserNames.OperaMini, new[] { "Opera Mini Android" }.ToFrozenSet() },
             { BrowserNames.PuffinCloudBrowser, new[] { "Puffin" }.ToFrozenSet() },
