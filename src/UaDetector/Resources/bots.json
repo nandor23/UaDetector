@@ -7531,6 +7531,16 @@
     }
   },
   {
+    "regex": "CookieRocksBot",
+    "name": "CookieRocksBot",
+    "category": 4,
+    "url": "https://cookierocks.com/bot/",
+    "producer": {
+      "name": "Cookie Rocks",
+      "url": "https://cookierocks.com/"
+    }
+  },
+  {
     "regex": "(ABEvalBot|AdsTxtCrawlerTP|ArtelLeadRadar|DNSResearchBot|Dormouse|FinderGo|FormFinder|GitCrawlerBot|HanaleiBot|HubSeedsBot|ImportDomains|KenyaDomainScorer|LetrixLabs|PhishBucketRust|PostitLeadDiscovery|PrivacyPolicyBot|ProductLookoutBot|Robozilla|Secweb-Sectxt|SeoCherryBot|ShopifyChecker|SitemapCrawler\\.de|SleepBot|StudyBot|The Knowledge AI|Thinkbot|ThinkChaos|TprAdsTxtCrawler|WATCrawler|ProspectorBR)",
     "name": "$1",
     "category": 4
