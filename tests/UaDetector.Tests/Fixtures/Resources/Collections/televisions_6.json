@@ -209,5 +209,92 @@
         "code": 1421
       }
     }
+  },
+  {
+    "userAgent": "Mozilla/5.0 (X11; Linux armv7l) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Safari/605.1.15 HZN/5.29 (MN=VIP7002W-PRD;PC=APPSTB;FV=VIP7002W-mon-prd-06.04-244-af-AL-20260721190002-na001;)",
+    "os": {
+      "name": "GNU/Linux",
+      "code": 73,
+      "cpuArchitecture": "ARM",
+      "family": "GNU/Linux"
+    },
+    "browser": {
+      "name": "Safari",
+      "code": 524,
+      "version": "16.0",
+      "family": "Safari",
+      "engine": {
+        "name": "WebKit",
+        "version": "605.1.15"
+      }
+    },
+    "device": {
+      "type": 6,
+      "model": "VIP7002W",
+      "brand": {
+        "name": "ARRIS",
+        "code": 106
+      }
+    }
+  },
+  {
+    "userAgent": "Mozilla/5.0 (X11; Linux armv7l) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Safari/605.1.15 HZN/5.29 (MN=2008C-STB-PROD;PC=EOS2STB;FV=EOS2008C-mon-prd-04.04-244-af-AL-20260721190002-na002;)",
+    "os": {
+      "name": "GNU/Linux",
+      "code": 73,
+      "cpuArchitecture": "ARM",
+      "family": "GNU/Linux"
+    },
+    "browser": {
+      "name": "Safari",
+      "code": 524,
+      "version": "16.0",
+      "family": "Safari",
+      "engine": {
+        "name": "WebKit",
+        "version": "605.1.15"
+      }
+    },
+    "device": {
+      "type": 6,
+      "model": "2008C",
+      "brand": {
+        "name": "Humax",
+        "code": 759
+      }
+    }
+  },
+  {
+    "userAgent": "Mozilla/5.0 (X11; Linux armv7l) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Safari/605.1.15 HZN/5.29 (MN=DCX960;PC=EOSSTB;FV=DCX960__-mon-prd-02.04-244-af-AL-20260721190001-na004;)",
+    "os": {
+      "name": "GNU/Linux",
+      "code": 73,
+      "cpuArchitecture": "ARM",
+      "family": "GNU/Linux"
+    },
+    "browser": {
+      "name": "Safari",
+      "code": 524,
+      "version": "16.0",
+      "family": "Safari",
+      "engine": {
+        "name": "WebKit",
+        "version": "605.1.15"
+      }
+    },
+    "device": {
+      "type": 6,
+      "model": "DCX960",
+      "brand": {
+        "name": "ARRIS",
+        "code": 106
+      }
+    }
+  },
+  {
+    "userAgent": "EOS Horizon 4/CadentADR (1.23.56)",
+    "device": {
+      "type": 6
+    }
   }
 ]
