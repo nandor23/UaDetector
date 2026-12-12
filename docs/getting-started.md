@@ -19,7 +19,7 @@ builder.Services.AddUaDetector();
 
 | Option                | Type   | Default  | Description                                                                                    |
 |-----------------------|--------|----------|------------------------------------------------------------------------------------------------|
-| `VersionTruncation`   | `enum` | `Minor`  | Controls how version numbers are shortened (e.g., `None`, `Major`, `Minor`, `Patch`, `Build`). |
+| `VersionTruncation`   | `enum` | `Minor`  | Controls how version numbers are shortened (`None`, `Major`, `Minor`, `Patch`, `Build`). |
 | `DisableBotDetection` | `bool` | `false`  | Disables bot detection entirely, skipping bot-related checks and parsing.                      |
 
 ## Quick Start
