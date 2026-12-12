@@ -14267,5 +14267,17 @@
         "url": "https://enfilade.guide/"
       }
     }
+  },
+  {
+    "userAgent": "CookieRocksBot/1.0 (+https://cookierocks.com/bot/)",
+    "bot": {
+      "name": "CookieRocksBot",
+      "category": 4,
+      "url": "https://cookierocks.com/bot/",
+      "producer": {
+        "name": "Cookie Rocks",
+        "url": "https://cookierocks.com/"
+      }
+    }
   }
 ]
