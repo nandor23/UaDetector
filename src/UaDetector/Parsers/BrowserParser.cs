@@ -413,6 +413,7 @@ public sealed partial class BrowserParser : IBrowserParser
                     BrowserCode.Startpage,
                     BrowserCode.SpeedBrowser360,
                     BrowserCode.Fulldive,
+                    BrowserCode.NortonNeo,
                 }.ToFrozenSet()
             },
             {
