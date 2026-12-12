@@ -746,6 +746,7 @@ public class BrowserCodeTests
             { BrowserCode.SpeedBrowser360, 723 },
             { BrowserCode.MullvadBrowser, 724 },
             { BrowserCode.Stadium, 725 },
+            { BrowserCode.TeakBrowser, 726 },
             { BrowserCode.NortonNeo, 727 },
         };
 
