@@ -759,6 +759,7 @@ public static class BrowserRegistry
             { BrowserCode.MullvadBrowser, BrowserNames.MullvadBrowser },
             { BrowserCode.Stadium, BrowserNames.Stadium },
             { BrowserCode.TeakBrowser, BrowserNames.TeakBrowser },
+            { BrowserCode.NortonNeo, BrowserNames.NortonNeo },
         }.ToFrozenDictionary();
 
     internal static readonly FrozenDictionary<string, BrowserCode> BrowserNameMappings =

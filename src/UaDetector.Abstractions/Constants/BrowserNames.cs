@@ -728,4 +728,5 @@ public static class BrowserNames
     public const string MullvadBrowser = "Mullvad Browser";
     public const string Stadium = "Stadium";
     public const string TeakBrowser = "Teak Browser";
+    public const string NortonNeo = "Norton Neo";
 }

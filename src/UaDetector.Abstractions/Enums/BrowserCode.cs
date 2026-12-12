@@ -728,4 +728,5 @@ public enum BrowserCode
     MullvadBrowser = 724,
     Stadium = 725,
     TeakBrowser = 726,
+    NortonNeo = 727,
 }
