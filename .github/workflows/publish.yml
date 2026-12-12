@@ -102,6 +102,10 @@ jobs:
     needs: [pack-nuget, pack-npm]
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      id-token: write
+
     steps:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
@@ -113,10 +117,16 @@ jobs:
         with:
           name: nuget-packages
 
+      - name: Log in to NuGet
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: nandor23
+
       - name: Publish to NuGet
         run: |
           dotnet nuget push *.nupkg \
-            --api-key ${{ secrets.UADETECTOR_API_KEY }} \
+            --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} \
             --source https://api.nuget.org/v3/index.json \
             --skip-duplicate
 
