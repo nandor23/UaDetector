@@ -14,6 +14,10 @@
     <PackageReference Include="PolySharp" PrivateAssets="All" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="..\UaDetector\Utilities\RegexPatterns.cs" Link="Utilities\RegexPatterns.cs" />
+  </ItemGroup>
+
   <ItemGroup Label="Runtime dependencies">
     <PackageReference Include="System.Text.Json" PrivateAssets="All" />
     <PackageReference Include="Microsoft.Bcl.HashCode" PrivateAssets="All" />

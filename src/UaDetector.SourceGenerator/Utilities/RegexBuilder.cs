@@ -1,4 +1,5 @@
 using UaDetector.SourceGenerator.Models;
+using UaDetector.Utilities;
 
 namespace UaDetector.SourceGenerator.Utilities;
 
@@ -105,7 +106,7 @@ public static class RegexBuilder
 
     public static string BuildPattern(string pattern)
     {
-        return $"(?:^|[^A-Z0-9_-]|[^A-Z0-9-]_|sprd-|MZ-)(?:{pattern})";
+        return RegexPatterns.WithPrefix(pattern);
     }
 
     private static string EscapeForVerbatimString(this string input)
@@ -116,7 +117,7 @@ public static class RegexBuilder
     // Chunks are limited by pattern length rather than regex count, as a few very long patterns
     // (e.g. in mobiles.json) make count-based chunks slower than no chunks at all.
     // Compiled regexes are fastest with small chunks, interpreted ones (lite mode) with large ones.
-    private static int GetMaxChunkLength(bool isLiteMode) => isLiteMode ? 4096 : 512;
+    private static int GetMaxChunkLength(bool isLiteMode) => isLiteMode ? 1024 : 512;
 
     private static string GetRegexOptions(bool isLiteMode, string separator = "\n            ")
     {
