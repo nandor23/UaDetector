@@ -172,6 +172,55 @@ public class UaDetectorTests
     }
 
     [Test]
+    public void TryParse_WhenBrowserUserAgentContainsLibrary_ShouldReturnBrowser()
+    {
+        const string userAgent =
+            "Mozilla/5.0 (Linux; Android 12; itel A632W) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Mobile Safari/537.36 Apache-HttpClient/4.5.3";
+        var uaDetector = new UaDetector();
+
+        uaDetector.TryParse(userAgent, out var result).ShouldBeTrue();
+
+        (result.Browser?.Name).ShouldBe("Chrome Mobile");
+        result.Client.ShouldBeNull();
+    }
+
+    [Test]
+    public void TryParse_WhenAppleDeviceHasUnknownOs_ShouldNotReturnDevice()
+    {
+        var uaDetector = new UaDetector();
+
+        uaDetector.TryParse("FeeddlerPro/2.4 CFNetwork", out var result).ShouldBeTrue();
+
+        result.Client.ShouldNotBeNull();
+        result.Os.ShouldBeNull();
+        result.Device.ShouldBeNull();
+    }
+
+    [Test]
+    public void TryParse_WhenTelevisionHasDesktopFragment_ShouldReturnTelevision()
+    {
+        const string userAgent =
+            "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/84.0.4147.38 Safari/537.36 HbbTV/1.6.1 (+DRM; SHARP; 50FJ2E; 12.5.0.4176-84.42.14; ; com.roku.G000X; )";
+        var uaDetector = new UaDetector();
+
+        uaDetector.TryParse(userAgent, out var result).ShouldBeTrue();
+
+        (result.Device?.Type).ShouldBe(DeviceType.Television);
+    }
+
+    [Test]
+    public void TryParse_WhenDeviceRuleHasNoBrand_ShouldUseBrandFromOs()
+    {
+        const string userAgent =
+            "Mozilla/5.0 (iPad; CPU OS 15_4 like Mac OS X; 1; 2.49.0.0; ; _TV_G36_2020;) SmartTvA/3.0.0";
+        var uaDetector = new UaDetector();
+
+        uaDetector.TryParse(userAgent, out var result).ShouldBeTrue();
+
+        (result.Device?.Brand?.Name).ShouldBe("Apple");
+    }
+
+    [Test]
     public void TryParse_WhenCacheProvided_ShouldStoreResultInCache()
     {
         const string userAgent =

@@ -36,7 +36,10 @@ internal abstract class DeviceParserBase
             return false;
         }
 
-        string? brand = matchedDevice.Brand;
+        // Generic rules have no real brand.
+        string? brand = BrandRegistry.ContainsName(matchedDevice.Brand)
+            ? matchedDevice.Brand
+            : null;
         DeviceType? type = matchedDevice.Type;
         string? model = null;
 

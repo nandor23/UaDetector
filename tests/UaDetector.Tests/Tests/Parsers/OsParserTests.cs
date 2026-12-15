@@ -88,6 +88,23 @@ public class OsParserTests
     }
 
     [Test]
+    public void TryParse_WhenPlatformVersionHasNoMajorVersion_ShouldUseVersionFromUserAgent()
+    {
+        const string userAgent =
+            "Mozilla/5.0 (Linux; Android 11; Elite F55) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.141 Mobile Safari/537.36";
+        var headers = new Dictionary<string, string?>
+        {
+            { "Sec-CH-UA-Platform", "Android" },
+            { "Sec-CH-UA-Platform-Version", "0.3.0" },
+        };
+        var parser = new OsParser();
+
+        parser.TryParse(userAgent, headers, out var result).ShouldBeTrue();
+
+        result.Version.ShouldBe("11");
+    }
+
+    [Test]
     public void TryParse_WhenCacheProvided_ShouldStoreResultInCache()
     {
         const string userAgent =

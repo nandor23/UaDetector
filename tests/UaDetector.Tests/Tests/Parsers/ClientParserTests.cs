@@ -22,16 +22,15 @@ public class ClientParserTests
     }
 
     [Test]
-    public void ClientParserCollection_ShouldIncludeAllClientParsers()
+    public void AppParsers_ShouldIncludeAllAppParsers()
     {
         var parser = new ClientParser();
 
-        parser.ClientParsers.Count().ShouldBe(5);
-        parser.ClientParsers.OfType<MobileAppParser>().Any().ShouldBeTrue();
-        parser.ClientParsers.OfType<MediaPlayerParser>().Any().ShouldBeTrue();
-        parser.ClientParsers.OfType<LibraryParser>().Any().ShouldBeTrue();
-        parser.ClientParsers.OfType<FeedReaderParser>().Any().ShouldBeTrue();
-        parser.ClientParsers.OfType<PimParser>().Any().ShouldBeTrue();
+        parser.AppParsers.Count.ShouldBe(4);
+        parser.AppParsers.OfType<MobileAppParser>().Any().ShouldBeTrue();
+        parser.AppParsers.OfType<MediaPlayerParser>().Any().ShouldBeTrue();
+        parser.AppParsers.OfType<FeedReaderParser>().Any().ShouldBeTrue();
+        parser.AppParsers.OfType<PimParser>().Any().ShouldBeTrue();
     }
 
     [Test]

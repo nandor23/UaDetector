@@ -1133,7 +1133,7 @@ public sealed partial class BrowserParser : IBrowserParser
             return false;
         }
 
-        if (_clientParser.IsClient(userAgent, clientHints))
+        if (_clientParser.IsApp(userAgent, clientHints))
         {
             result = null;
             return false;
@@ -1266,11 +1266,6 @@ public sealed partial class BrowserParser : IBrowserParser
                     version = browserFromUserAgent.Version;
                 }
 
-                if (name == BrowserNames.DuckDuckGoPrivacyBrowser)
-                {
-                    version = null;
-                }
-
                 if (
                     engine == BrowserEngines.Blink
                     && name != BrowserNames.Iridium
@@ -1291,6 +1286,11 @@ public sealed partial class BrowserParser : IBrowserParser
                 {
                     engineVersion = browserFromClientHints.EngineVersion;
                 }
+            }
+
+            if (name == BrowserNames.DuckDuckGoPrivacyBrowser)
+            {
+                version = null;
             }
         }
         else if (browserFromUserAgent is not null)

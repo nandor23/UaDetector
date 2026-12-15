@@ -634,12 +634,12 @@ public sealed partial class OsParser : IOsParser
             }
         }
 
-        // On Windows, version 0.0.0 can represent 7, 8, or 8.1, so it is set to null.
+        // A major version of 0 is only meaningful on Windows, where 0.0.0 can represent 7, 8, or 8.1.
         if (
             name != OsNames.Windows
             && version?.Length > 0
             && version != "0.0.0"
-            && VersionComparer.AreEqual(version, "0")
+            && ParserExtensions.GetMajorVersion(version) == 0
         )
         {
             version = null;

@@ -18,7 +18,14 @@ public sealed class YamlRegexConverter : IYamlTypeConverter
             return null;
         }
 
-        return new Regex(scalar.Value);
+        return new Regex(UnescapeUnderscores(scalar.Value));
+    }
+
+    // PHP accepts "\_", but .NET does not. Escape sequences are matched as a whole, so that
+    // an escaped backslash followed by an underscore stays unchanged.
+    private static string UnescapeUnderscores(string pattern)
+    {
+        return Regex.Replace(pattern, @"\\.", match => match.Value == @"\_" ? "_" : match.Value);
     }
 
     public void WriteYaml(IEmitter emitter, object? value, Type type, ObjectSerializer serializer)

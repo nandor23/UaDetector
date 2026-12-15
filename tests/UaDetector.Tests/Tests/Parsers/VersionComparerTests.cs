@@ -17,7 +17,6 @@ public class VersionComparerTests
         VersionComparer.IsLessThanOrEqual(first, second).ShouldBe(sign <= 0);
         VersionComparer.IsGreaterThan(first, second).ShouldBe(sign > 0);
         VersionComparer.IsGreaterThanOrEqual(first, second).ShouldBe(sign >= 0);
-        VersionComparer.AreEqual(first, second).ShouldBe(sign == 0);
     }
 
     [Test]
@@ -32,7 +31,6 @@ public class VersionComparerTests
         VersionComparer.IsLessThanOrEqual(first, second).ShouldBeFalse();
         VersionComparer.IsGreaterThan(first, second).ShouldBeFalse();
         VersionComparer.IsGreaterThanOrEqual(first, second).ShouldBeFalse();
-        VersionComparer.AreEqual(first, second).ShouldBeFalse();
     }
 
     // sign < 0 => first is lower, 0 => equal, > 0 => first is greater.

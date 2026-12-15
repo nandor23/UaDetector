@@ -3323,7 +3323,7 @@
     ]
   },
   {
-    "regex": "(?:MicroMax[ -_]?[a-z0-9]+|Q327)|4560MMX|P70221|(?:YU(?:5012|5040|5530)|AQ5001(?: Canvas Power)?|Android 4(?:[\\d.]*);(?: [\\w-]+;)? A240|Android 8(?:[\\d.]*);(?: [\\w-]+;)? B5Pro|Bharat 5|N8216|N8301|IN_2[bc]|IN_Note1|ione note|E7446|E7533|E6523)(?:[);/ ]|$)",
+    "regex": "(?:MicroMax[ \\-_]?[a-z0-9]+|Q327)|4560MMX|P70221|(?:YU(?:5012|5040|5530)|AQ5001(?: Canvas Power)?|Android 4(?:[\\d.]*);(?: [\\w-]+;)? A240|Android 8(?:[\\d.]*);(?: [\\w-]+;)? B5Pro|Bharat 5|N8216|N8301|IN_2[bc]|IN_Note1|ione note|E7446|E7533|E6523)(?:[);/ ]|$)",
     "brand": "MicroMax",
     "type": 2,
     "modelVariants": [

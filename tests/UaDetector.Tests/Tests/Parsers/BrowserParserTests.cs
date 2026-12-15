@@ -95,6 +95,35 @@ public class BrowserParserTests
     }
 
     [Test]
+    public void TryParse_WhenUserAgentContainsLibrary_ShouldReturnBrowser()
+    {
+        const string userAgent =
+            "Mozilla/5.0 (Linux; Android 12; itel A632W) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Mobile Safari/537.36 Apache-HttpClient/4.5.3";
+        var parser = new BrowserParser();
+
+        parser.TryParse(userAgent, out var result).ShouldBeTrue();
+
+        result.Name.ShouldBe("Chrome Mobile");
+    }
+
+    [Test]
+    public void TryParse_WhenDuckDuckGoIsOnlyInClientHints_ShouldNotReturnVersion()
+    {
+        var headers = new Dictionary<string, string?>
+        {
+            { "Sec-CH-UA", "\"DuckDuckGo\";v=\"123\", \"Chromium\";v=\"123\"" },
+        };
+        var parser = new BrowserParser();
+
+        parser
+            .TryParse("LOEWE/TV HBBTV/1.0 CE-HTML/1.0 SL150/14.16.0", headers, out var result)
+            .ShouldBeTrue();
+
+        result.Name.ShouldBe("DuckDuckGo Privacy Browser");
+        result.Version.ShouldBeNull();
+    }
+
+    [Test]
     public void TryParse_WhenCacheProvided_ShouldStoreResultInCache()
     {
         const string userAgent =
