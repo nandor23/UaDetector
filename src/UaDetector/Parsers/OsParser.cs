@@ -446,7 +446,7 @@ public sealed partial class OsParser : IOsParser
     {
         _uaDetectorOptions = uaDetectorOptions ?? new UaDetectorOptions();
         _cache = uaDetectorOptions?.Cache;
-        _botParser = new BotParser(new BotParserOptions { Cache = _cache });
+        _botParser = new BotParser();
     }
 
     private static string ApplyClientHintPlatformMapping(string platform)
@@ -724,6 +724,29 @@ public sealed partial class OsParser : IOsParser
     {
         var clientHints = ParserExtensions.CreateClientHints(userAgent, headers);
 
+        if (_cache is null)
+        {
+            return TryParseUncached(userAgent, clientHints, out result);
+        }
+
+        var cacheKey = ParserExtensions.BuildCacheKey(CacheKeyPrefix, userAgent, clientHints);
+
+        if (_cache.TryGet(cacheKey, out result))
+        {
+            return result is not null;
+        }
+
+        var found = TryParseUncached(userAgent, clientHints, out result);
+        _cache.Set(cacheKey, result);
+        return found;
+    }
+
+    private bool TryParseUncached(
+        string userAgent,
+        ClientHints clientHints,
+        [NotNullWhen(true)] out OsInfo? result
+    )
+    {
         if (!_uaDetectorOptions.DisableBotDetection && _botParser.IsBot(userAgent))
         {
             result = null;
@@ -735,21 +758,7 @@ public sealed partial class OsParser : IOsParser
             userAgent = restoredUserAgent;
         }
 
-        if (_cache is null)
-        {
-            return TryParse(userAgent, clientHints, out result);
-        }
-
-        var cacheKey = ParserExtensions.BuildCacheKey(CacheKeyPrefix, userAgent, clientHints);
-
-        if (_cache.TryGet(cacheKey, out result))
-        {
-            return result is not null;
-        }
-
-        TryParse(userAgent, clientHints, out result);
-        _cache.Set(cacheKey, result);
-        return result is not null;
+        return TryParse(userAgent, clientHints, out result);
     }
 
     internal bool TryParse(

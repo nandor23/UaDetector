@@ -181,7 +181,7 @@ public class UaDetectorTests
 
         uaDetector.TryParse(userAgent, out _).ShouldBeTrue();
 
-        cache.SetKeys.ShouldContain(key => key.StartsWith("ua:"));
+        cache.SetKeys.ShouldHaveSingleItem().ShouldStartWith("ua:");
     }
 
     [Test]

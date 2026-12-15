@@ -198,7 +198,7 @@ builder.Services.AddUaDetector(options =>
 
 | Option                    | Type        | Default    | Description                                                                                                                                                                             |
 | ------------------------- | ----------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `MaxKeyLength`            | `int`       | `256`      | Maximum length allowed for a cache key. Entries with longer keys will not be cached.                                                                                                    |
+| `MaxKeyLength`            | `int`       | `512`      | Maximum length allowed for a cache key. Entries with longer keys will not be cached.                                                                                                    |
 | `Expiration`              | `TimeSpan?` | `null`     | Entries will expire after this duration, regardless of how frequently they are accessed.                                                                                                |
 | `SlidingExpiration`       | `TimeSpan?` | `null`     | Entries will expire if they haven't been accessed within this time period. The expiration timer resets each time the entry is accessed.                                                 |
 | `ExpirationScanFrequency` | `TimeSpan`  | `1 minute` | Interval between automatic scans that evict expired cache entries.                                                                                                                      |

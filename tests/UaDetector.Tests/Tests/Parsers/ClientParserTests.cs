@@ -43,7 +43,7 @@ public class ClientParserTests
 
         parser.TryParse(userAgent, out _);
 
-        cache.SetKeys.ShouldContain(key => key.StartsWith("client:"));
+        cache.SetKeys.ShouldHaveSingleItem().ShouldStartWith("client:");
     }
 
     [Test]
@@ -60,6 +60,21 @@ public class ClientParserTests
 
         cache.SetCount.ShouldBe(setsAfterFirstParse);
         cache.GetKeys.Count(key => key.StartsWith("client:")).ShouldBe(2);
+    }
+
+    [Test]
+    public void TryParse_WhenUserAgentIsBot_ShouldServeSecondCallFromCache()
+    {
+        const string userAgent =
+            "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
+        var cache = new RecordingCache();
+        var parser = new ClientParser(new UaDetectorOptions { Cache = cache });
+
+        parser.TryParse(userAgent, out _).ShouldBeFalse();
+        parser.TryParse(userAgent, out _).ShouldBeFalse();
+
+        cache.GetCount.ShouldBe(2);
+        cache.SetCount.ShouldBe(1);
     }
 
     [Test]

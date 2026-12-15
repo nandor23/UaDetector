@@ -97,7 +97,7 @@ public class OsParserTests
 
         parser.TryParse(userAgent, out _).ShouldBeTrue();
 
-        cache.SetKeys.ShouldContain(key => key.StartsWith("os:"));
+        cache.SetKeys.ShouldHaveSingleItem().ShouldStartWith("os:");
     }
 
     [Test]
@@ -115,6 +115,21 @@ public class OsParserTests
 
         cache.SetCount.ShouldBe(setsAfterFirstParse);
         cache.GetKeys.Count(key => key.StartsWith("os:")).ShouldBe(2);
+    }
+
+    [Test]
+    public void TryParse_WhenUserAgentIsBot_ShouldServeSecondCallFromCache()
+    {
+        const string userAgent =
+            "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
+        var cache = new RecordingCache();
+        var parser = new OsParser(new UaDetectorOptions { Cache = cache });
+
+        parser.TryParse(userAgent, out _).ShouldBeFalse();
+        parser.TryParse(userAgent, out _).ShouldBeFalse();
+
+        cache.GetCount.ShouldBe(2);
+        cache.SetCount.ShouldBe(1);
     }
 
     [Test]

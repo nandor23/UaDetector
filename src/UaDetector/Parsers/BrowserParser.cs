@@ -818,7 +818,7 @@ public sealed partial class BrowserParser : IBrowserParser
         _uaDetectorOptions = uaDetectorOptions ?? new UaDetectorOptions();
         _cache = uaDetectorOptions?.Cache;
         _clientParser = new ClientParser();
-        _botParser = new BotParser(new BotParserOptions { Cache = _cache });
+        _botParser = new BotParser();
     }
 
     private static string ApplyClientHintBrandMapping(string brand)
@@ -1102,23 +1102,11 @@ public sealed partial class BrowserParser : IBrowserParser
         [NotNullWhen(true)] out BrowserInfo? result
     )
     {
-        if (!_uaDetectorOptions.DisableBotDetection && _botParser.IsBot(userAgent))
-        {
-            result = null;
-            return false;
-        }
-
         var clientHints = ParserExtensions.CreateClientHints(userAgent, headers);
-
-        if (_clientParser.IsClient(userAgent, clientHints))
-        {
-            result = null;
-            return false;
-        }
 
         if (_cache is null)
         {
-            return TryParse(userAgent, clientHints, out result);
+            return TryParseUncached(userAgent, clientHints, out result);
         }
 
         var cacheKey = ParserExtensions.BuildCacheKey(CacheKeyPrefix, userAgent, clientHints);
@@ -1128,9 +1116,30 @@ public sealed partial class BrowserParser : IBrowserParser
             return result is not null;
         }
 
-        TryParse(userAgent, clientHints, out result);
+        var found = TryParseUncached(userAgent, clientHints, out result);
         _cache.Set(cacheKey, result);
-        return result is not null;
+        return found;
+    }
+
+    private bool TryParseUncached(
+        string userAgent,
+        ClientHints clientHints,
+        [NotNullWhen(true)] out BrowserInfo? result
+    )
+    {
+        if (!_uaDetectorOptions.DisableBotDetection && _botParser.IsBot(userAgent))
+        {
+            result = null;
+            return false;
+        }
+
+        if (_clientParser.IsClient(userAgent, clientHints))
+        {
+            result = null;
+            return false;
+        }
+
+        return TryParse(userAgent, clientHints, out result);
     }
 
     internal bool TryParse(
