@@ -45,8 +45,8 @@ public static class RegexBuilder
             $"private static readonly global::UaDetector.Utilities.RegexChunks {fieldName} ="
         );
         sb.Indent().Indent();
-        AppendRegexChunks(sb, patterns, isCompiled: !isLiteMode);
-        sb.AppendLine("]);").Unindent().AppendLine();
+        AppendRegexChunks(sb, patterns, !isLiteMode, ";");
+        sb.Unindent().AppendLine();
         sb.AppendLine(
             $"{regexChunksProperty.PropertyAccessibility.ToSyntaxString()} static partial global::UaDetector.Utilities.RegexChunks {regexChunksProperty.PropertyName} => {fieldName};"
         );
@@ -54,11 +54,11 @@ public static class RegexBuilder
         return sb.ToString().TrimEnd();
     }
 
-    // The caller appends the closing brackets.
     public static void AppendRegexChunks(
         IndentedStringBuilder sb,
         IEnumerable<(int Index, string Pattern)> patterns,
-        bool isCompiled
+        bool isCompiled,
+        string terminator
     )
     {
         sb.AppendLine("new global::UaDetector.Utilities.RegexChunks(").AppendLine("[").Indent();
@@ -76,7 +76,7 @@ public static class RegexBuilder
                 .Unindent();
         }
 
-        sb.Unindent();
+        sb.Unindent().AppendLine($"]){terminator}");
     }
 
     // A pattern longer than the limit forms a chunk on its own.

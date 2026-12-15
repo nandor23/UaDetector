@@ -304,12 +304,12 @@ public class RegexSourceGeneratorTests
                 private static readonly global::UaDetector.Utilities.LazyRegex ModelRegex0 = 
                     new global::UaDetector.Utilities.LazyRegex(
                         @"{{RegexBuilder.BuildPattern("Venue 7")}}", 
-                        {{GetRegexOptions(isLiteMode: true)}});
+                        {{GetRegexOptions(true)}});
 
                 private static readonly global::UaDetector.Utilities.LazyRegex ModelRegex1 = 
                     new global::UaDetector.Utilities.LazyRegex(
                         @"{{RegexBuilder.BuildPattern("Venue 8")}}", 
-                        {{GetRegexOptions(isLiteMode: true)}});
+                        {{GetRegexOptions(true)}});
 
                 private static readonly global::System.Collections.Generic.IReadOnlyList<global::UaDetector.Models.Device> _Regexes = [
                     new global::UaDetector.Models.Device
@@ -336,7 +336,7 @@ public class RegexSourceGeneratorTests
                                     0,
                                     new global::UaDetector.Utilities.LazyRegex(
                                         @"{{RegexBuilder.BuildPattern("Venue 7|Venue 8")}}",
-                                        {{GetChunkRegexOptions(isLiteMode: true)}})),
+                                        {{GetChunkRegexOptions(true)}})),
                             ]),
                     },
                 ];

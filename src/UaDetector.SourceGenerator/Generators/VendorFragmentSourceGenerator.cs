@@ -63,7 +63,7 @@ public static class VendorFragmentSourceGenerator
                         RegexBuilder.BuildRegexFieldDeclaration(
                             $"{FragmentRegexPrefix}{fragmentCount}",
                             regex,
-                            isCompiled: !isLiteMode
+                            !isLiteMode
                         )
                     )
                     .AppendLine();

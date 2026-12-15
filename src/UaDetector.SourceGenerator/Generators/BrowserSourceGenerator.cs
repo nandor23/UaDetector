@@ -56,7 +56,7 @@ public static class BrowserSourceGenerator
                     RegexBuilder.BuildRegexFieldDeclaration(
                         $"{BrowserRegexPrefix}{i}",
                         list[i].Regex,
-                        isCompiled: !isLiteMode
+                        !isLiteMode
                     )
                 )
                 .AppendLine();

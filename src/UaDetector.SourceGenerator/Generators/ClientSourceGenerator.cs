@@ -56,7 +56,7 @@ public static class ClientSourceGenerator
                     RegexBuilder.BuildRegexFieldDeclaration(
                         $"{ClientRegexPrefix}{i}",
                         list[i].Regex,
-                        isCompiled: !isLiteMode
+                        !isLiteMode
                     )
                 )
                 .AppendLine();

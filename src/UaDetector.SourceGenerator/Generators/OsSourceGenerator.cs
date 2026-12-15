@@ -57,7 +57,7 @@ public static class OsSourceGenerator
                     RegexBuilder.BuildRegexFieldDeclaration(
                         $"{OsRegexPrefix}{i}",
                         list[i].Regex,
-                        isCompiled: !isLiteMode
+                        !isLiteMode
                     )
                 )
                 .AppendLine();
@@ -69,13 +69,14 @@ public static class OsSourceGenerator
         {
             if (os.Versions is not null)
             {
+                // Not compiled, as a single parse can go through many of them.
                 foreach (var version in os.Versions)
                 {
                     sb.AppendLine(
                             RegexBuilder.BuildRegexFieldDeclaration(
                                 $"{VersionRegexPrefix}{versionCount}",
                                 version.Regex,
-                                isCompiled: false
+                                false
                             )
                         )
                         .AppendLine();

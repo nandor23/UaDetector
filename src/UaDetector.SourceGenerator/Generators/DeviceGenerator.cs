@@ -57,7 +57,7 @@ public static class DeviceGenerator
                     RegexBuilder.BuildRegexFieldDeclaration(
                         $"{DeviceRegexPrefix}{i}",
                         list[i].Regex,
-                        isCompiled: !isLiteMode
+                        !isLiteMode
                     )
                 )
                 .AppendLine();
@@ -76,7 +76,7 @@ public static class DeviceGenerator
                             RegexBuilder.BuildRegexFieldDeclaration(
                                 $"{ModelRegexPrefix}{modelCount}",
                                 model.Regex,
-                                isCompiled: false
+                                false
                             )
                         )
                         .AppendLine();
@@ -166,9 +166,10 @@ public static class DeviceGenerator
                 RegexBuilder.AppendRegexChunks(
                     sb,
                     device.ModelVariants.Value.Select((model, index) => (index, model.Regex)),
-                    isCompiled: false
+                    false,
+                    ","
                 );
-                sb.AppendLine("]),").Unindent();
+                sb.Unindent();
             }
 
             sb.Unindent().AppendLine("},");

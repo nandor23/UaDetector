@@ -56,7 +56,7 @@ public static class BotSourceGenerator
                     RegexBuilder.BuildRegexFieldDeclaration(
                         $"{BotRegexPrefix}{i}",
                         list[i].Regex,
-                        isCompiled: !isLiteMode
+                        !isLiteMode
                     )
                 )
                 .AppendLine();
