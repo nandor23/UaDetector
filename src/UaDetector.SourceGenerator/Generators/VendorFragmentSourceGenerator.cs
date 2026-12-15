@@ -22,7 +22,11 @@ public static class VendorFragmentSourceGenerator
             result = null;
             return false;
         }
-        var regexDeclarations = GenerateRegexDeclarations(list.Value, isLiteMode);
+        var regexDeclarations = GenerateRegexDeclarations(
+            list.Value,
+            regexSourceProperty,
+            isLiteMode
+        );
         var collectionInitializer = GenerateCollectionInitializer(list.Value, regexSourceProperty);
 
         var regexChunksDeclaration = RegexBuilder.BuildRegexChunksFieldDeclaration(
@@ -48,6 +52,7 @@ public static class VendorFragmentSourceGenerator
 
     private static string GenerateRegexDeclarations(
         EquatableReadOnlyList<VendorFragmentRule> list,
+        RegexSourceProperty regexSourceProperty,
         bool isLiteMode
     )
     {
@@ -62,7 +67,7 @@ public static class VendorFragmentSourceGenerator
                 sb.AppendLine(
                         RegexBuilder.BuildRegexFieldDeclaration(
                             $"{FragmentRegexPrefix}{fragmentCount}",
-                            regex,
+                            $"{regex}{regexSourceProperty.RegexSuffix}",
                             !isLiteMode
                         )
                     )
