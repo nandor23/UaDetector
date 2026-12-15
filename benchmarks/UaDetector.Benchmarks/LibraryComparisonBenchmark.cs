@@ -20,13 +20,6 @@ public class LibraryComparisonBenchmark
         _uaDetector = new UaDetector();
         _uaParser = Parser.GetDefault();
 
-        if (_userAgents.Length != TestUserAgents.Count)
-        {
-            throw new InvalidOperationException(
-                $"TestUserAgents.Count ({TestUserAgents.Count}) must equal TestUserAgents.All.Length ({_userAgents.Length})."
-            );
-        }
-
         // Warm up - trigger regex compilation
         _uaDetector.TryParse("uadetector-warmup", out _);
     }

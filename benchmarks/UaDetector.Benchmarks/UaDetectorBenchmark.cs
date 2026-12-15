@@ -1,5 +1,4 @@
 ﻿using BenchmarkDotNet.Attributes;
-using UaDetector.Abstractions.Models;
 using UaDetector.Parsers;
 
 namespace UaDetector.Benchmarks;
@@ -8,69 +7,77 @@ namespace UaDetector.Benchmarks;
 public class UaDetectorBenchmark
 {
     private string[] _userAgents = null!;
-    private int _index;
     private UaDetector _uaDetector = null!;
+    private OsParser _osParser = null!;
+    private BrowserParser _browserParser = null!;
+    private ClientParser _clientParser = null!;
+    private BotParser _botParser = null!;
 
     [GlobalSetup]
     public void Setup()
     {
         _userAgents = TestUserAgents.All;
-        _index = 0;
         _uaDetector = new UaDetector();
+        _osParser = new OsParser();
+        _browserParser = new BrowserParser();
+        _clientParser = new ClientParser();
+        _botParser = new BotParser();
 
         // Warm up - trigger regex compilation
         _uaDetector.TryParse("uadetector-warmup", out _);
     }
 
-    [Benchmark]
-    public UserAgentInfo? UaDetector_TryParse()
+    [Benchmark(OperationsPerInvoke = TestUserAgents.Count)]
+    public void UaDetector_TryParse()
     {
-        var ua = _userAgents[_index++ % _userAgents.Length];
-        _uaDetector.TryParse(ua, out var result);
-        return result;
+        foreach (var ua in _userAgents)
+        {
+            _uaDetector.TryParse(ua, out _);
+        }
     }
 
-    [Benchmark]
-    public OsInfo? OsParser_TryParse()
+    [Benchmark(OperationsPerInvoke = TestUserAgents.Count)]
+    public void OsParser_TryParse()
     {
-        var parser = new OsParser();
-        var ua = _userAgents[_index++ % _userAgents.Length];
-        parser.TryParse(ua, out var result);
-        return result;
+        foreach (var ua in _userAgents)
+        {
+            _osParser.TryParse(ua, out _);
+        }
     }
 
-    [Benchmark]
-    public BrowserInfo? BrowserParser_TryParse()
+    [Benchmark(OperationsPerInvoke = TestUserAgents.Count)]
+    public void BrowserParser_TryParse()
     {
-        var parser = new BrowserParser();
-        var ua = _userAgents[_index++ % _userAgents.Length];
-        parser.TryParse(ua, out var result);
-        return result;
+        foreach (var ua in _userAgents)
+        {
+            _browserParser.TryParse(ua, out _);
+        }
     }
 
-    [Benchmark]
-    public ClientInfo? ClientParser_TryParse()
+    [Benchmark(OperationsPerInvoke = TestUserAgents.Count)]
+    public void ClientParser_TryParse()
     {
-        var parser = new ClientParser();
-        var ua = _userAgents[_index++ % _userAgents.Length];
-        parser.TryParse(ua, out var result);
-        return result;
+        foreach (var ua in _userAgents)
+        {
+            _clientParser.TryParse(ua, out _);
+        }
     }
 
-    [Benchmark]
-    public BotInfo? BotParser_TryParse()
+    [Benchmark(OperationsPerInvoke = TestUserAgents.Count)]
+    public void BotParser_TryParse()
     {
-        var parser = new BotParser();
-        var ua = _userAgents[_index++ % _userAgents.Length];
-        parser.TryParse(ua, out var result);
-        return result;
+        foreach (var ua in _userAgents)
+        {
+            _botParser.TryParse(ua, out _);
+        }
     }
 
-    [Benchmark]
-    public bool BotParser_IsBot()
+    [Benchmark(OperationsPerInvoke = TestUserAgents.Count)]
+    public void BotParser_IsBot()
     {
-        var parser = new BotParser();
-        var ua = _userAgents[_index++ % _userAgents.Length];
-        return parser.IsBot(ua);
+        foreach (var ua in _userAgents)
+        {
+            _botParser.IsBot(ua);
+        }
     }
 }
