@@ -1,8 +1,8 @@
-using System.Text.RegularExpressions;
+using UaDetector.Utilities;
 
 namespace UaDetector.Models;
 
 internal interface IRegexRule
 {
-    Regex Regex { get; }
+    LazyRegex Regex { get; }
 }

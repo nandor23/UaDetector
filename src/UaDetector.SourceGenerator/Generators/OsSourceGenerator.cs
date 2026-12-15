@@ -57,7 +57,7 @@ public static class OsSourceGenerator
                     RegexBuilder.BuildRegexFieldDeclaration(
                         $"{OsRegexPrefix}{i}",
                         list[i].Regex,
-                        isLiteMode
+                        isCompiled: !isLiteMode
                     )
                 )
                 .AppendLine();
@@ -75,7 +75,7 @@ public static class OsSourceGenerator
                             RegexBuilder.BuildRegexFieldDeclaration(
                                 $"{VersionRegexPrefix}{versionCount}",
                                 version.Regex,
-                                isLiteMode
+                                isCompiled: false
                             )
                         )
                         .AppendLine();

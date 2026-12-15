@@ -79,9 +79,54 @@ public class RegexSourceGeneratorTests
 
         internal readonly struct RegexChunk
         {
-            public RegexChunk(int startIndex, Regex regex) { }
+            public RegexChunk(int startIndex, LazyRegex regex) { }
+        }
+
+        internal sealed class LazyRegex
+        {
+            public LazyRegex(string pattern, RegexOptions options) { }
         }
         """;
+
+    private static readonly IReadOnlyList<string> DeviceModelSourceCodes =
+    [
+        """
+        using UaDetector.Utilities;
+        using UaDetector.Abstractions.Enums;
+        using System.Collections.Generic;
+
+        namespace UaDetector.Models;
+
+        internal sealed class Device
+        {
+            public required LazyRegex Regex { get; init; }
+            public required string Brand { get; init; }
+            public DeviceType? Type { get; init; }
+            public string? Model { get; init; }
+            public IReadOnlyList<DeviceModel>? ModelVariants { get; init; }
+            public RegexChunks? ModelChunks { get; init; }
+        }
+        """,
+        """
+        using UaDetector.Utilities;
+        using UaDetector.Abstractions.Enums;
+
+        namespace UaDetector.Models;
+
+        internal sealed class DeviceModel
+        {
+            public required LazyRegex Regex { get; init; }
+            public DeviceType? Type { get; init; }
+            public string? Brand { get; init; }
+            public string? Name { get; init; }
+        }
+        """,
+        """
+        namespace UaDetector.Abstractions.Enums;
+
+        public enum DeviceType;
+        """,
+    ];
 
     [Test]
     [MethodDataSource(nameof(TestData))]
@@ -95,8 +140,8 @@ public class RegexSourceGeneratorTests
 
             partial class Parser
             {
-                private static readonly global::System.Text.RegularExpressions.Regex {{testCase.ModelTypeName}}Regex0 = 
-                    new global::System.Text.RegularExpressions.Regex(
+                private static readonly global::UaDetector.Utilities.LazyRegex {{testCase.ModelTypeName}}Regex0 = 
+                    new global::UaDetector.Utilities.LazyRegex(
                         @"{{RegexBuilder.BuildPattern(testCase.RegexPattern)}}", 
                         {{GetRegexOptions(isLiteMode)}});
 
@@ -111,9 +156,9 @@ public class RegexSourceGeneratorTests
                     [
                         new global::UaDetector.Utilities.RegexChunk(
                             0,
-                            new global::System.Text.RegularExpressions.Regex(
+                            new global::UaDetector.Utilities.LazyRegex(
                                 @"{{RegexBuilder.BuildPattern(testCase.RegexPattern)}}",
-                                {{GetRegexOptions(isLiteMode, separator: " ")}})),
+                                {{GetChunkRegexOptions(isLiteMode)}})),
                     ]);
 
                 private static partial global::UaDetector.Utilities.RegexChunks Chunks => _Chunks;
@@ -161,8 +206,8 @@ public class RegexSourceGeneratorTests
 
             partial class Parser
             {
-                private static readonly global::System.Text.RegularExpressions.Regex {{testCase.ModelTypeName}}Regex0 = 
-                    new global::System.Text.RegularExpressions.Regex(
+                private static readonly global::UaDetector.Utilities.LazyRegex {{testCase.ModelTypeName}}Regex0 = 
+                    new global::UaDetector.Utilities.LazyRegex(
                         @"{{RegexBuilder.BuildPattern(testCase.RegexPattern)}}", 
                         {{GetRegexOptions(isLiteMode)}});
 
@@ -184,6 +229,7 @@ public class RegexSourceGeneratorTests
                 {
                     GetSourceCodeWithoutRegexChunks(testCase.ModelTypeName),
                     RegexSourceAttributeCode,
+                    RegexChunksCode,
                 },
                 AdditionalFiles = { ("Resources/regexes.json", testCase.JsonContent) },
                 GeneratedSources =
@@ -238,6 +284,112 @@ public class RegexSourceGeneratorTests
         await test.RunAsync();
     }
 
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task GenerateRegexes_WhenDeviceHasModels_ShouldNotCompileModelRegexes(
+        bool isLiteMode
+    )
+    {
+        string expectedGeneratedCode = $$"""
+            namespace UaDetector;
+
+            partial class Parser
+            {
+                private static readonly global::UaDetector.Utilities.LazyRegex DeviceRegex0 = 
+                    new global::UaDetector.Utilities.LazyRegex(
+                        @"{{RegexBuilder.BuildPattern("Dell")}}", 
+                        {{GetRegexOptions(isLiteMode)}});
+
+                private static readonly global::UaDetector.Utilities.LazyRegex ModelRegex0 = 
+                    new global::UaDetector.Utilities.LazyRegex(
+                        @"{{RegexBuilder.BuildPattern("Venue 7")}}", 
+                        {{GetRegexOptions(isLiteMode: true)}});
+
+                private static readonly global::UaDetector.Utilities.LazyRegex ModelRegex1 = 
+                    new global::UaDetector.Utilities.LazyRegex(
+                        @"{{RegexBuilder.BuildPattern("Venue 8")}}", 
+                        {{GetRegexOptions(isLiteMode: true)}});
+
+                private static readonly global::System.Collections.Generic.IReadOnlyList<global::UaDetector.Models.Device> _Regexes = [
+                    new global::UaDetector.Models.Device
+                    {
+                        Regex = DeviceRegex0,
+                        Brand = "Dell",
+                        ModelVariants = new global::UaDetector.Models.DeviceModel[]
+                        {
+                            new global::UaDetector.Models.DeviceModel
+                            {
+                                Regex = ModelRegex0,
+                                Name = "Venue 7",
+                            },
+                            new global::UaDetector.Models.DeviceModel
+                            {
+                                Regex = ModelRegex1,
+                                Name = "Venue 8",
+                            },
+                        },
+                        ModelChunks =
+                            new global::UaDetector.Utilities.RegexChunks(
+                            [
+                                new global::UaDetector.Utilities.RegexChunk(
+                                    0,
+                                    new global::UaDetector.Utilities.LazyRegex(
+                                        @"{{RegexBuilder.BuildPattern("Venue 7|Venue 8")}}",
+                                        {{GetChunkRegexOptions(isLiteMode: true)}})),
+                            ]),
+                    },
+                ];
+
+                internal static partial global::System.Collections.Generic.IReadOnlyList<global::UaDetector.Models.Device> Regexes => _Regexes;
+            }
+
+            """;
+
+        var test = new IncrementalGeneratorTest<RegexSourceGenerator>
+        {
+            IsLiteMode = isLiteMode,
+            TestState =
+            {
+                Sources =
+                {
+                    GetSourceCodeWithoutRegexChunks("Device"),
+                    RegexSourceAttributeCode,
+                    RegexChunksCode,
+                },
+                AdditionalFiles =
+                {
+                    (
+                        "Resources/regexes.json",
+                        """
+                        [
+                            {
+                                "brand": "Dell",
+                                "regex": "Dell",
+                                "modelVariants": [
+                                    { "regex": "Venue 7", "name": "Venue 7" },
+                                    { "regex": "Venue 8", "name": "Venue 8" }
+                                ]
+                            }
+                        ]
+                        """
+                    ),
+                },
+                GeneratedSources =
+                {
+                    (typeof(RegexSourceGenerator), "Parser.g.cs", expectedGeneratedCode),
+                },
+            },
+        };
+
+        foreach (var modelSourceCode in DeviceModelSourceCodes)
+        {
+            test.TestState.Sources.Add(modelSourceCode);
+        }
+
+        await test.RunAsync();
+    }
+
     public static IEnumerable<Func<(SourceGeneratorTestCase, bool)>> TestData()
     {
         IEnumerable<SourceGeneratorTestCase> baseTestCases =
@@ -268,13 +420,13 @@ public class RegexSourceGeneratorTests
                 ModelSourceCodes =
                 [
                     """
-                    using System.Text.RegularExpressions;
+                    using UaDetector.Utilities;
 
                     namespace UaDetector.Models;
 
-                    public sealed class Client
+                    internal sealed class Client
                     {
-                        public required Regex Regex { get; init; }
+                        public required LazyRegex Regex { get; init; }
                         public required string Name { get; init; }
                         public required string Version { get; init; }
                     }
@@ -332,13 +484,13 @@ public class RegexSourceGeneratorTests
                 ModelSourceCodes =
                 [
                     """
-                    using System.Text.RegularExpressions;
+                    using UaDetector.Utilities;
 
                     namespace UaDetector.Models;
 
                     internal sealed class Browser
                     {
-                        public required Regex Regex { get; init; }
+                        public required LazyRegex Regex { get; init; }
                         public required string Name { get; init; }
                         public string? Version { get; init; }
                         public BrowserEngine? Engine { get; init; }
@@ -392,13 +544,13 @@ public class RegexSourceGeneratorTests
                 ModelSourceCodes =
                 [
                     """
-                    using System.Text.RegularExpressions;
+                    using UaDetector.Utilities;
 
                     namespace UaDetector.Models;
 
                     internal sealed class Engine
                     {
-                        public required Regex Regex { get; init; }
+                        public required LazyRegex Regex { get; init; }
                         public required string Name { get; init; }
                     }
                     """,
@@ -441,27 +593,27 @@ public class RegexSourceGeneratorTests
                 ModelSourceCodes =
                 [
                     """
-                    using System.Text.RegularExpressions;
+                    using UaDetector.Utilities;
                     using System.Collections.Generic;
 
                     namespace UaDetector.Models;
 
                     internal sealed class Os
                     {
-                        public required Regex Regex { get; init; }
+                        public required LazyRegex Regex { get; init; }
                         public required string Name { get; init; }
                         public string? Version { get; init; }
                         public IReadOnlyList<OsVersion>? Versions { get; init; }
                     }
                     """,
                     """
-                    using System.Text.RegularExpressions;
+                    using UaDetector.Utilities;
 
                     namespace UaDetector.Models;
 
                     internal sealed class OsVersion
                     {
-                        public required Regex Regex { get; init; }
+                        public required LazyRegex Regex { get; init; }
                         public required string Version { get; init; }
                     }
                     """,
@@ -501,44 +653,7 @@ public class RegexSourceGeneratorTests
                         },
                     ]
                     """,
-                ModelSourceCodes =
-                [
-                    """
-                    using System.Text.RegularExpressions;
-                    using UaDetector.Abstractions.Enums;
-                    using System.Collections.Generic;
-
-                    namespace UaDetector.Models;
-
-                    internal sealed class Device
-                    {
-                        public required Regex Regex { get; init; }
-                        public required string Brand { get; init; }
-                        public DeviceType? Type { get; init; }
-                        public string? Model { get; init; }
-                        public IReadOnlyList<DeviceModel>? ModelVariants { get; init; }
-                    }
-                    """,
-                    """
-                    using System.Text.RegularExpressions;
-                    using UaDetector.Abstractions.Enums;
-
-                    namespace UaDetector.Models;
-
-                    internal sealed class DeviceModel
-                    {
-                        public required Regex Regex { get; init; }
-                        public DeviceType? Type { get; init; }
-                        public string? Brand { get; init; }
-                        public string? Name { get; init; }
-                    }
-                    """,
-                    """
-                    namespace UaDetector.Abstractions.Enums;
-
-                    public enum DeviceType;
-                    """,
-                ],
+                ModelSourceCodes = DeviceModelSourceCodes,
                 ExpectedDiagnostics =
                 [
                     DiagnosticResult
@@ -588,14 +703,14 @@ public class RegexSourceGeneratorTests
                 ModelSourceCodes =
                 [
                     """
-                    using System.Text.RegularExpressions;
+                    using UaDetector.Utilities;
                     using UaDetector.Abstractions.Enums;
 
                     namespace UaDetector.Models;
 
                     internal sealed class Bot
                     {
-                        public required Regex Regex { get; init; }
+                        public required LazyRegex Regex { get; init; }
                         public required string Name { get; init; }
                         public BotCategory? Category { get; init; }
                         public string? Url { get; init; }
@@ -648,7 +763,7 @@ public class RegexSourceGeneratorTests
                         new global::UaDetector.Models.VendorFragment
                         {
                             Brand = "Dell",
-                            Regexes = new global::System.Text.RegularExpressions.Regex[]
+                            Regexes = new global::UaDetector.Utilities.LazyRegex[]
                             {
                                 VendorFragmentRegex0,
                             },
@@ -658,7 +773,7 @@ public class RegexSourceGeneratorTests
                 ModelSourceCodes =
                 [
                     """
-                    using System.Text.RegularExpressions;
+                    using UaDetector.Utilities;
                     using System.Collections.Generic;
 
                     namespace UaDetector.Models;
@@ -666,7 +781,7 @@ public class RegexSourceGeneratorTests
                     internal sealed class VendorFragment
                     {
                         public required string Brand { get; init; }
-                        public required IReadOnlyList<Regex> Regexes { get; init; }
+                        public required IReadOnlyList<LazyRegex> Regexes { get; init; }
                     }
                     """,
                 ],
@@ -704,12 +819,21 @@ public class RegexSourceGeneratorTests
         return string.Join('\n', lines);
     }
 
-    private static string GetRegexOptions(bool isLiteMode, string separator = "\n            ")
+    private static string GetRegexOptions(bool isLiteMode)
     {
         const string ignoreCase = "global::System.Text.RegularExpressions.RegexOptions.IgnoreCase";
         const string compiled = "global::System.Text.RegularExpressions.RegexOptions.Compiled";
 
-        return isLiteMode ? ignoreCase : $"{ignoreCase} |{separator}{compiled}";
+        return isLiteMode ? ignoreCase : $"{ignoreCase} |\n            {compiled}";
+    }
+
+    private static string GetChunkRegexOptions(bool isLiteMode)
+    {
+        const string options =
+            "global::System.Text.RegularExpressions.RegexOptions.IgnoreCase | global::System.Text.RegularExpressions.RegexOptions.ExplicitCapture";
+        const string compiled = "global::System.Text.RegularExpressions.RegexOptions.Compiled";
+
+        return isLiteMode ? options : $"{options} | {compiled}";
     }
 
     public class SourceGeneratorTestCase

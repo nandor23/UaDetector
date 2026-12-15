@@ -8,6 +8,7 @@ using UaDetector.Abstractions.Models;
 using UaDetector.Models;
 using UaDetector.Registries;
 using UaDetector.Tests.Fixtures.Models;
+using UaDetector.Utilities;
 using UaDetector.YamlJsonConverter.Fixtures;
 using UaDetector.YamlJsonConverter.Models;
 using UaDetector.YamlJsonConverter.Utils;
@@ -92,6 +93,8 @@ public static class YamlToJsonConverter
         Converters = { new RegexJsonConverter() },
     };
 
+    private static LazyRegex ToLazyRegex(Regex regex) => new(regex.ToString(), regex.Options);
+
     public static void ConvertBrowserRegex()
     {
         var entries = YamlLoader.LoadList<BrowserYaml>(
@@ -100,7 +103,7 @@ public static class YamlToJsonConverter
 
         var result = entries.Select(x => new Browser
         {
-            Regex = new Regex(x.Regex),
+            Regex = ToLazyRegex(new Regex(x.Regex)),
             Name = x.Name,
             Version = x.Version,
             Engine =
@@ -137,7 +140,7 @@ public static class YamlToJsonConverter
 
         var result = entries.Select(x => new Client
         {
-            Regex = new Regex(x.Regex),
+            Regex = ToLazyRegex(new Regex(x.Regex)),
             Name = x.Name,
             Version = x.Version,
         });
@@ -157,13 +160,13 @@ public static class YamlToJsonConverter
         var result = entries.Select(x => new Device
         {
             Brand = x.Key,
-            Regex = x.Value.Regex,
+            Regex = ToLazyRegex(x.Value.Regex),
             Type = x.Value.Type is null ? null : DeviceTypeMappings[x.Value.Type],
             Model = x.Value.Model,
             ModelVariants = x
                 .Value.ModelVariants?.Select(y => new DeviceModel
                 {
-                    Regex = y.Regex,
+                    Regex = ToLazyRegex(y.Regex),
                     Type = y.Type is null ? null : DeviceTypeMappings[y.Type],
                     Brand = y.Brand,
                     Name = y.Name,
@@ -183,7 +186,7 @@ public static class YamlToJsonConverter
 
         var result = entries.Select(x => new Bot
         {
-            Regex = x.Regex,
+            Regex = ToLazyRegex(x.Regex),
             Name = x.Name,
             Category = x.Category is null ? null : BotCategoryMappings[x.Category],
             Url = x.Url,
@@ -205,13 +208,13 @@ public static class YamlToJsonConverter
 
         var result = entries.Select(x => new Os
         {
-            Regex = x.Regex,
+            Regex = ToLazyRegex(x.Regex),
             Name = x.Name,
             Version = x.Version,
             Versions = x
                 .Versions?.Select(item => new OsVersion
                 {
-                    Regex = item.Regex,
+                    Regex = ToLazyRegex(item.Regex),
                     Version = item.Version,
                 })
                 .ToList(),

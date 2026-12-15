@@ -45,45 +45,27 @@ internal abstract class DeviceParserBase
             model = BuildModel(matchedDevice.Model, match);
         }
 
-        if (matchedDevice.ModelVariants is not null)
+        if (
+            matchedDevice is { ModelVariants: { } modelVariants, ModelChunks: { } modelChunks }
+            && modelChunks.TryMatch(
+                modelVariants,
+                userAgent,
+                out var deviceModel,
+                out var modelMatch
+            )
+        )
         {
-            Match? modelMatch = null;
-            DeviceModel? deviceModel = null;
-
-            foreach (var modelVariant in matchedDevice.ModelVariants)
-            {
-                modelMatch = modelVariant.Regex.Match(userAgent);
-
-                if (modelMatch.Success)
-                {
-                    deviceModel = modelVariant;
-                    break;
-                }
-            }
-
-            if (modelMatch is null || !modelMatch.Success)
-            {
-                result = new DeviceInfoInternal
-                {
-                    Type = type,
-                    Brand = brand,
-                    Model = model,
-                };
-
-                return true;
-            }
-
-            if (deviceModel?.Name?.Length > 0)
+            if (deviceModel.Name?.Length > 0)
             {
                 model = BuildModel(deviceModel.Name, modelMatch);
             }
 
-            if (deviceModel?.Brand?.Length > 0 && BrandRegistry.ContainsName(deviceModel.Brand))
+            if (deviceModel.Brand?.Length > 0 && BrandRegistry.ContainsName(deviceModel.Brand))
             {
                 brand = deviceModel.Brand;
             }
 
-            if (deviceModel?.Type is not null)
+            if (deviceModel.Type is not null)
             {
                 type = deviceModel.Type;
             }
