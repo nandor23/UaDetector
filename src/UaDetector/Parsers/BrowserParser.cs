@@ -1121,7 +1121,7 @@ public sealed partial class BrowserParser : IBrowserParser
             return TryParse(userAgent, clientHints, out result);
         }
 
-        var cacheKey = $"{CacheKeyPrefix}:{userAgent}";
+        var cacheKey = ParserExtensions.BuildCacheKey(CacheKeyPrefix, userAgent, clientHints);
 
         if (_cache.TryGet(cacheKey, out result))
         {

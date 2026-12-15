@@ -116,4 +116,28 @@ public class OsParserTests
         cache.SetCount.ShouldBe(setsAfterFirstParse);
         cache.GetKeys.Count(key => key.StartsWith("os:")).ShouldBe(2);
     }
+
+    [Test]
+    public void TryParse_WhenClientHintsDiffer_ShouldNotShareCachedResult()
+    {
+        const string userAgent =
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+        var windows10Headers = new Dictionary<string, string?>
+        {
+            { "Sec-CH-UA-Platform", "\"Windows\"" },
+            { "Sec-CH-UA-Platform-Version", "\"10.0.0\"" },
+        };
+        var windows11Headers = new Dictionary<string, string?>
+        {
+            { "Sec-CH-UA-Platform", "\"Windows\"" },
+            { "Sec-CH-UA-Platform-Version", "\"15.0.0\"" },
+        };
+        var parser = new OsParser(new UaDetectorOptions { Cache = new RecordingCache() });
+
+        parser.TryParse(userAgent, windows10Headers, out var windows10).ShouldBeTrue();
+        parser.TryParse(userAgent, windows11Headers, out var windows11).ShouldBeTrue();
+
+        windows10.Version.ShouldBe("10");
+        windows11.Version.ShouldBe("11");
+    }
 }

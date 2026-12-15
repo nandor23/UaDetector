@@ -54,7 +54,7 @@ public sealed class ClientParser : IClientParser
             return TryParse(userAgent, clientHints, out result);
         }
 
-        var cacheKey = $"{CacheKeyPrefix}:{userAgent}";
+        var cacheKey = ParserExtensions.BuildCacheKey(CacheKeyPrefix, userAgent, clientHints);
 
         if (_cache.TryGet(cacheKey, out result))
         {

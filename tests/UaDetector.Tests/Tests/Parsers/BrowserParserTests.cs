@@ -123,4 +123,26 @@ public class BrowserParserTests
         cache.SetCount.ShouldBe(setsAfterFirstParse);
         cache.GetKeys.Count(key => key.StartsWith("browser:")).ShouldBe(2);
     }
+
+    [Test]
+    public void TryParse_WhenClientHintsDiffer_ShouldNotShareCachedResult()
+    {
+        const string userAgent =
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+        var chromeHeaders = new Dictionary<string, string?>
+        {
+            { "Sec-CH-UA-Full-Version-List", "\"Google Chrome\";v=\"120.0.6099.130\"" },
+        };
+        var braveHeaders = new Dictionary<string, string?>
+        {
+            { "Sec-CH-UA-Full-Version-List", "\"Brave\";v=\"120.0.6099.130\"" },
+        };
+        var parser = new BrowserParser(new UaDetectorOptions { Cache = new RecordingCache() });
+
+        parser.TryParse(userAgent, chromeHeaders, out var chrome).ShouldBeTrue();
+        parser.TryParse(userAgent, braveHeaders, out var brave).ShouldBeTrue();
+
+        chrome.Name.ShouldBe("Chrome");
+        brave.Name.ShouldBe("Brave");
+    }
 }

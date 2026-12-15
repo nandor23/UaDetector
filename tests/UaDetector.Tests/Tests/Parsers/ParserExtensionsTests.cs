@@ -101,4 +101,34 @@ public class ParserExtensionsTests
             true
         );
     }
+
+    [Test]
+    [Arguments("Sec-CH-UA-Arch", "\"x86\"", "\"arm\"")]
+    [Arguments("Sec-CH-UA-Bitness", "\"32\"", "\"64\"")]
+    [Arguments("Sec-CH-UA-Model", "\"SM-S918B\"", "\"Pixel 8\"")]
+    [Arguments("Sec-CH-UA-Platform", "\"Windows\"", "\"macOS\"")]
+    [Arguments("Sec-CH-UA-Platform-Version", "\"10.0.0\"", "\"15.0.0\"")]
+    [Arguments("Sec-CH-UA-Full-Version", "\"119.0\"", "\"120.0\"")]
+    [Arguments("Sec-CH-UA", "\"Brave\";v=\"120\"", "\"Chromium\";v=\"120\"")]
+    [Arguments("Sec-CH-UA", "\"Brave\";v=\"119\"", "\"Brave\";v=\"120\"")]
+    [Arguments("X-Requested-With", "com.aol.mobile.aolapp", "com.ayoba.ayoba")]
+    [Arguments("Sec-CH-UA-Form-Factors", "\"Tablet\"", "\"Desktop\"")]
+    public void BuildCacheKey_WhenClientHintDiffers_ShouldReturnDifferentKey(
+        string header,
+        string firstValue,
+        string secondValue
+    )
+    {
+        var withoutHint = BuildKey([]);
+        var first = BuildKey(new() { [header] = firstValue });
+        var second = BuildKey(new() { [header] = secondValue });
+
+        withoutHint.ShouldBe("ua:user-agent");
+        first.ShouldNotBe(withoutHint);
+        second.ShouldNotBe(withoutHint);
+        second.ShouldNotBe(first);
+
+        static string BuildKey(Dictionary<string, string?> headers) =>
+            ParserExtensions.BuildCacheKey("ua", "user-agent", ClientHints.Create(headers));
+    }
 }

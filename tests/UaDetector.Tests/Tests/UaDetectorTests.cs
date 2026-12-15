@@ -216,6 +216,53 @@ public class UaDetectorTests
     }
 
     [Test]
+    public void TryParse_WhenClientHintsDiffer_ShouldNotShareCachedResult()
+    {
+        const string userAgent =
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+        var windows10Headers = new Dictionary<string, string?>
+        {
+            { "Sec-CH-UA-Platform", "\"Windows\"" },
+            { "Sec-CH-UA-Platform-Version", "\"10.0.0\"" },
+        };
+        var windows11Headers = new Dictionary<string, string?>
+        {
+            { "Sec-CH-UA-Platform", "\"Windows\"" },
+            { "Sec-CH-UA-Platform-Version", "\"15.0.0\"" },
+        };
+        var parser = new UaDetector(new UaDetectorOptions { Cache = new RecordingCache() });
+
+        parser.TryParse(userAgent, windows10Headers, out var windows10).ShouldBeTrue();
+        parser.TryParse(userAgent, windows11Headers, out var windows11).ShouldBeTrue();
+
+        windows10.Os?.Version.ShouldBe("10");
+        windows11.Os?.Version.ShouldBe("11");
+    }
+
+    [Test]
+    public void TryParse_WhenClientHintsAreEqual_ShouldServeSecondCallFromCache()
+    {
+        const string userAgent =
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+        var cache = new RecordingCache();
+        var uaDetector = new UaDetector(new UaDetectorOptions { Cache = cache });
+
+        uaDetector.TryParse(userAgent, CreateHeaders(), out _).ShouldBeTrue();
+        int setsAfterFirstParse = cache.SetCount;
+
+        uaDetector.TryParse(userAgent, CreateHeaders(), out _).ShouldBeTrue();
+
+        cache.SetCount.ShouldBe(setsAfterFirstParse);
+
+        static Dictionary<string, string?> CreateHeaders() =>
+            new()
+            {
+                { "Sec-CH-UA-Platform", "\"Windows\"" },
+                { "Sec-CH-UA-Platform-Version", "\"15.0.0\"" },
+            };
+    }
+
+    [Test]
     public void TryParse_WhenNoCacheProvided_ShouldNotTouchCache()
     {
         const string userAgent =

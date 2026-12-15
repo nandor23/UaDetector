@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Text;
 using System.Text.RegularExpressions;
 using UaDetector.Abstractions.Enums;
 using UaDetector.Utilities;
@@ -112,6 +113,42 @@ internal static class ParserExtensions
         }
 
         return result?.Length > 0;
+    }
+
+    // Must include every client hint that affects a result.
+    // '\n' is a safe separator because header values cannot contain it.
+    public static string BuildCacheKey(string prefix, string userAgent, ClientHints clientHints)
+    {
+        var builder = new StringBuilder(prefix).Append(':').Append(userAgent);
+
+        AppendHint('a', clientHints.Architecture);
+        AppendHint('b', clientHints.Bitness);
+        AppendHint('m', clientHints.Model);
+        AppendHint('p', clientHints.Platform);
+        AppendHint('v', clientHints.PlatformVersion);
+        AppendHint('u', clientHints.UaFullVersion);
+        AppendHint('r', clientHints.App);
+
+        foreach (var fullVersion in clientHints.FullVersionList)
+        {
+            AppendHint('l', fullVersion.Key);
+            AppendHint('=', fullVersion.Value);
+        }
+
+        foreach (var formFactor in clientHints.FormFactors)
+        {
+            AppendHint('f', formFactor);
+        }
+
+        return builder.ToString();
+
+        void AppendHint(char tag, string? value)
+        {
+            if (value?.Length > 0)
+            {
+                builder.Append('\n').Append(tag).Append(value);
+            }
+        }
     }
 
     public static string FormatWithMatch(string value, Match match)
