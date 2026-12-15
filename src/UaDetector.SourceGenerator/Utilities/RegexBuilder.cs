@@ -5,20 +5,25 @@ namespace UaDetector.SourceGenerator.Utilities;
 
 public static class RegexBuilder
 {
+    private const string OptionsType = "global::System.Text.RegularExpressions.RegexOptions";
+    private const string IgnoreCase = $"{OptionsType}.IgnoreCase";
+    private const string ExplicitCapture = $"{OptionsType}.ExplicitCapture";
+    private const string Compiled = $"{OptionsType}.Compiled";
+
     public static string BuildRegexFieldDeclaration(
         string methodName,
         string pattern,
-        bool isLiteMode
+        bool isCompiled
     )
     {
         var fullPattern = BuildPattern(pattern);
         var escapedPattern = EscapeForVerbatimString(fullPattern);
 
         return $"""
-            private static readonly global::System.Text.RegularExpressions.Regex {methodName} = 
-                    new global::System.Text.RegularExpressions.Regex(
+            private static readonly global::UaDetector.Utilities.LazyRegex {methodName} = 
+                    new global::UaDetector.Utilities.LazyRegex(
                         @"{escapedPattern}", 
-                        {GetRegexOptions(isLiteMode)});
+                        {GetRegexOptions(isCompiled)});
             """;
     }
 
@@ -34,37 +39,44 @@ public static class RegexBuilder
         }
 
         var fieldName = $"_{regexChunksProperty.PropertyName}";
-        var regexOptions = GetRegexOptions(isLiteMode, separator: " ");
 
         var sb = new IndentedStringBuilder();
         sb.AppendLine(
             $"private static readonly global::UaDetector.Utilities.RegexChunks {fieldName} ="
         );
-        sb.Indent()
-            .Indent()
-            .AppendLine("new global::UaDetector.Utilities.RegexChunks(")
-            .AppendLine("[");
-        sb.Indent();
-
-        foreach (var (startIndex, pattern) in BuildChunks(patterns, GetMaxChunkLength(isLiteMode)))
-        {
-            sb.AppendLine("new global::UaDetector.Utilities.RegexChunk(")
-                .Indent()
-                .AppendLine($"{startIndex},")
-                .AppendLine("new global::System.Text.RegularExpressions.Regex(")
-                .Indent()
-                .AppendLine($"@\"{EscapeForVerbatimString(BuildPattern(pattern))}\",")
-                .AppendLine($"{regexOptions})),")
-                .Unindent()
-                .Unindent();
-        }
-
-        sb.Unindent().AppendLine("]);").Unindent().AppendLine();
+        sb.Indent().Indent();
+        AppendRegexChunks(sb, patterns, !isLiteMode, ";");
+        sb.Unindent().AppendLine();
         sb.AppendLine(
             $"{regexChunksProperty.PropertyAccessibility.ToSyntaxString()} static partial global::UaDetector.Utilities.RegexChunks {regexChunksProperty.PropertyName} => {fieldName};"
         );
 
         return sb.ToString().TrimEnd();
+    }
+
+    public static void AppendRegexChunks(
+        IndentedStringBuilder sb,
+        IEnumerable<(int Index, string Pattern)> patterns,
+        bool isCompiled,
+        string terminator
+    )
+    {
+        sb.AppendLine("new global::UaDetector.Utilities.RegexChunks(").AppendLine("[").Indent();
+
+        foreach (var (startIndex, pattern) in BuildChunks(patterns, GetMaxChunkLength(isCompiled)))
+        {
+            sb.AppendLine("new global::UaDetector.Utilities.RegexChunk(")
+                .Indent()
+                .AppendLine($"{startIndex},")
+                .AppendLine("new global::UaDetector.Utilities.LazyRegex(")
+                .Indent()
+                .AppendLine($"@\"{EscapeForVerbatimString(BuildPattern(pattern))}\",")
+                .AppendLine($"{GetChunkRegexOptions(isCompiled)})),")
+                .Unindent()
+                .Unindent();
+        }
+
+        sb.Unindent().AppendLine($"]){terminator}");
     }
 
     // A pattern longer than the limit forms a chunk on its own.
@@ -116,14 +128,19 @@ public static class RegexBuilder
 
     // Chunks are limited by pattern length rather than regex count, as a few very long patterns
     // (e.g. in mobiles.json) make count-based chunks slower than no chunks at all.
-    // Compiled regexes are fastest with small chunks, interpreted ones (lite mode) with large ones.
-    private static int GetMaxChunkLength(bool isLiteMode) => isLiteMode ? 1024 : 512;
+    // Compiled regexes are fastest with small chunks, interpreted ones with large ones.
+    private static int GetMaxChunkLength(bool isCompiled) => isCompiled ? 512 : 1024;
 
-    private static string GetRegexOptions(bool isLiteMode, string separator = "\n            ")
+    private static string GetRegexOptions(bool isCompiled)
     {
-        const string ignoreCase = "global::System.Text.RegularExpressions.RegexOptions.IgnoreCase";
-        const string compiled = "global::System.Text.RegularExpressions.RegexOptions.Compiled";
+        return isCompiled ? $"{IgnoreCase} |\n            {Compiled}" : IgnoreCase;
+    }
 
-        return isLiteMode ? ignoreCase : $"{ignoreCase} |{separator}{compiled}";
+    // Chunks are only tested for a match, so capturing groups would be wasted work.
+    private static string GetChunkRegexOptions(bool isCompiled)
+    {
+        const string options = $"{IgnoreCase} | {ExplicitCapture}";
+
+        return isCompiled ? $"{options} | {Compiled}" : options;
     }
 }

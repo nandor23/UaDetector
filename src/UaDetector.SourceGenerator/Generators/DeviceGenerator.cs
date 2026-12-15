@@ -57,7 +57,7 @@ public static class DeviceGenerator
                     RegexBuilder.BuildRegexFieldDeclaration(
                         $"{DeviceRegexPrefix}{i}",
                         list[i].Regex,
-                        isLiteMode
+                        !isLiteMode
                     )
                 )
                 .AppendLine();
@@ -69,13 +69,14 @@ public static class DeviceGenerator
         {
             if (device.ModelVariants is not null)
             {
+                // Not compiled, as that uses much more memory without making parsing faster.
                 foreach (var model in device.ModelVariants)
                 {
                     sb.AppendLine(
                             RegexBuilder.BuildRegexFieldDeclaration(
                                 $"{ModelRegexPrefix}{modelCount}",
                                 model.Regex,
-                                isLiteMode
+                                false
                             )
                         )
                         .AppendLine();
@@ -160,6 +161,15 @@ public static class DeviceGenerator
                 }
 
                 sb.Unindent().AppendLine("},");
+
+                sb.AppendLine("ModelChunks =").Indent();
+                RegexBuilder.AppendRegexChunks(
+                    sb,
+                    device.ModelVariants.Value.Select((model, index) => (index, model.Regex)),
+                    false,
+                    ","
+                );
+                sb.Unindent();
             }
 
             sb.Unindent().AppendLine("},");

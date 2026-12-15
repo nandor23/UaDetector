@@ -56,7 +56,7 @@ public static class EngineSourceGenerator
                     RegexBuilder.BuildRegexFieldDeclaration(
                         $"{EngineRegexPrefix}{i}",
                         list[i].Regex,
-                        isLiteMode
+                        !isLiteMode
                     )
                 )
                 .AppendLine();

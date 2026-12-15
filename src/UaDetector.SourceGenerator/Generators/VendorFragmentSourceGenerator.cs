@@ -63,7 +63,7 @@ public static class VendorFragmentSourceGenerator
                         RegexBuilder.BuildRegexFieldDeclaration(
                             $"{FragmentRegexPrefix}{fragmentCount}",
                             regex,
-                            isLiteMode
+                            !isLiteMode
                         )
                     )
                     .AppendLine();
@@ -96,7 +96,7 @@ public static class VendorFragmentSourceGenerator
                 .AppendLine("{")
                 .Indent()
                 .AppendLine($"Brand = \"{fragment.Brand.EscapeStringLiteral()}\",")
-                .AppendLine("Regexes = new global::System.Text.RegularExpressions.Regex[]")
+                .AppendLine("Regexes = new global::UaDetector.Utilities.LazyRegex[]")
                 .AppendLine("{")
                 .Indent();
 

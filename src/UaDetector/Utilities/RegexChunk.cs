@@ -1,10 +1,8 @@
-using System.Text.RegularExpressions;
-
 namespace UaDetector.Utilities;
 
 internal readonly struct RegexChunk
 {
-    public RegexChunk(int startIndex, Regex regex)
+    public RegexChunk(int startIndex, LazyRegex regex)
     {
         StartIndex = startIndex;
         Regex = regex;
@@ -12,5 +10,5 @@ internal readonly struct RegexChunk
 
     public int StartIndex { get; }
 
-    public Regex Regex { get; }
+    public LazyRegex Regex { get; }
 }
