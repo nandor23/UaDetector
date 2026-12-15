@@ -19,8 +19,6 @@ internal static class VersionComparer
     public static bool IsLessThanOrEqual(string? first, string? second) =>
         Compare(first, second) is <= 0;
 
-    public static bool AreEqual(string? first, string? second) => Compare(first, second) is 0;
-
     /// <returns>
     /// A negative value, zero, or a positive value when <paramref name="first"/> is respectively
     /// lower than, equal to, or greater than <paramref name="second"/>; or null when either version

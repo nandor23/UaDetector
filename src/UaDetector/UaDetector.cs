@@ -229,6 +229,14 @@ public sealed class UaDetector : IUaDetector
                 }
             }
         }
+        // TVs can contain a desktop fragment too.
+        else if (
+            HbbTvParser.HbbTvRegex.IsMatch(userAgent)
+            || ShellTvParser.ShellTvRegex.IsMatch(userAgent)
+        )
+        {
+            deviceType = DeviceType.Television;
+        }
 
         // If the user agent does not specify a model, use the one from client hints.
         if (model is null or { Length: 0 } && clientHints.Model?.Length > 0)
@@ -242,7 +250,7 @@ public sealed class UaDetector : IUaDetector
         }
 
         // Prevent misidentification of spoofed user agent as legitimate Apple.
-        if (brand == BrandNames.Apple && os is not null && !AppleOsNames.Contains(os.Name))
+        if (brand == BrandNames.Apple && (os is null || !AppleOsNames.Contains(os.Name)))
         {
             deviceType = null;
             brand = null;
@@ -547,9 +555,13 @@ public sealed class UaDetector : IUaDetector
 
         _osParser.TryParse(restoredUserAgent, clientHints, out var os);
 
-        if (!_clientParser.TryParse(userAgent, clientHints, out ClientInfo? client))
+        // Libraries are checked last, as browser user agents can contain them too.
+        if (
+            !_clientParser.TryParseApp(userAgent, clientHints, out var client)
+            && !_browserParser.TryParse(userAgent, clientHints, out browser)
+        )
         {
-            _browserParser.TryParse(userAgent, clientHints, out browser);
+            _clientParser.TryParseLibrary(userAgent, clientHints, out client);
         }
 
         TryParseDevice(

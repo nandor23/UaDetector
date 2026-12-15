@@ -65,6 +65,29 @@ public class ClientHintsTests
         );
     }
 
+    [Test]
+    public void Create_WhenBrandListsDiffer_ShouldUseOnlyFullVersionList()
+    {
+        var headers = new Dictionary<string, string?>
+        {
+            { "Sec-CH-UA", "\"Chromium\";v=\"121\", \"DuckDuckGo\";v=\"121\"" },
+            {
+                "Sec-CH-UA-Full-Version-List",
+                "\"Chromium\";v=\"123.0.6312.99\", \"Google Chrome\";v=\"123.0.6312.99\""
+            },
+        };
+
+        var clientHints = ClientHints.Create(headers);
+
+        clientHints.FullVersionList.ShouldBe(
+            new Dictionary<string, string>
+            {
+                { "Chromium", "123.0.6312.99" },
+                { "Google Chrome", "123.0.6312.99" },
+            }
+        );
+    }
+
     public static IEnumerable<
         Func<(Dictionary<string, string?>, ClientHintsResult)>
     > HeadersTestData()

@@ -205,10 +205,19 @@ internal sealed class ClientHints
                 )
             )
             {
-                while (FullVersionListRegex.Match(value) is { Success: true } match)
+                var match = FullVersionListRegex.Match(value);
+
+                // The full version list replaces the brands from "Sec-CH-UA".
+                if (match.Success)
+                {
+                    clientHints.FullVersionList.Clear();
+                }
+
+                while (match.Success)
                 {
                     clientHints.FullVersionList[match.Groups[1].Value] = match.Groups[2].Value;
                     value = value[match.Length..];
+                    match = FullVersionListRegex.Match(value);
                 }
             }
             else if (
