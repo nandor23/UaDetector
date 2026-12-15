@@ -496,6 +496,29 @@ public sealed class UaDetector : IUaDetector
 
         var clientHints = ParserExtensions.CreateClientHints(userAgent, headers);
 
+        if (_cache is null)
+        {
+            return TryParseUncached(userAgent, clientHints, out result);
+        }
+
+        var cacheKey = ParserExtensions.BuildCacheKey(CacheKeyPrefix, userAgent, clientHints);
+
+        if (_cache.TryGet(cacheKey, out result))
+        {
+            return result is not null;
+        }
+
+        var found = TryParseUncached(userAgent, clientHints, out result);
+        _cache.Set(cacheKey, result);
+        return found;
+    }
+
+    private bool TryParseUncached(
+        string userAgent,
+        ClientHints clientHints,
+        [NotNullWhen(true)] out UserAgentInfo? result
+    )
+    {
         if (
             !ParserExtensions.TryRestoreUserAgent(userAgent, clientHints, out var restoredUserAgent)
         )
@@ -503,30 +526,6 @@ public sealed class UaDetector : IUaDetector
             restoredUserAgent = userAgent;
         }
 
-        if (_cache is null)
-        {
-            return TryParseUncached(userAgent, restoredUserAgent, clientHints, out result);
-        }
-
-        var cacheKey = $"{CacheKeyPrefix}:{restoredUserAgent}";
-
-        if (_cache.TryGet(cacheKey, out result))
-        {
-            return result is not null;
-        }
-
-        var found = TryParseUncached(userAgent, restoredUserAgent, clientHints, out result);
-        _cache.Set(cacheKey, result);
-        return found;
-    }
-
-    private bool TryParseUncached(
-        string userAgent,
-        string restoredUserAgent,
-        ClientHints clientHints,
-        [NotNullWhen(true)] out UserAgentInfo? result
-    )
-    {
         if (
             !_uaDetectorOptions.DisableBotDetection
             && _botParser.TryParse(restoredUserAgent, out BotInfo? bot)

@@ -740,7 +740,7 @@ public sealed partial class OsParser : IOsParser
             return TryParse(userAgent, clientHints, out result);
         }
 
-        var cacheKey = $"{CacheKeyPrefix}:{userAgent}";
+        var cacheKey = ParserExtensions.BuildCacheKey(CacheKeyPrefix, userAgent, clientHints);
 
         if (_cache.TryGet(cacheKey, out result))
         {

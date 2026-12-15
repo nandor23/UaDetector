@@ -61,4 +61,26 @@ public class ClientParserTests
         cache.SetCount.ShouldBe(setsAfterFirstParse);
         cache.GetKeys.Count(key => key.StartsWith("client:")).ShouldBe(2);
     }
+
+    [Test]
+    public void TryParse_WhenClientHintsDiffer_ShouldNotShareCachedResult()
+    {
+        const string userAgent =
+            "Mozilla/5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.0.0 Mobile Safari/537.36";
+        var anyDeskHeaders = new Dictionary<string, string?>
+        {
+            { "X-Requested-With", "com.anydesk.anydeskandroid" },
+        };
+        var aolHeaders = new Dictionary<string, string?>
+        {
+            { "X-Requested-With", "com.aol.mobile.aolapp" },
+        };
+        var parser = new ClientParser(new UaDetectorOptions { Cache = new RecordingCache() });
+
+        parser.TryParse(userAgent, anyDeskHeaders, out var anyDesk).ShouldBeTrue();
+        parser.TryParse(userAgent, aolHeaders, out var aol).ShouldBeTrue();
+
+        anyDesk.Name.ShouldBe("AnyDesk Remote Desktop");
+        aol.Name.ShouldBe("AOL");
+    }
 }
