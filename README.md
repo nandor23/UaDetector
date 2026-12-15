@@ -226,9 +226,10 @@ builder.Services.AddUaDetector(options =>
 
 ## ⚡ Benchmarks
 
-Both UaDetector and UaDetector.Lite load regular expressions into memory for parsing.
-If memory usage is a concern, UaDetector.Lite uses **6.4× less memory** (34.38 MB vs 220.28 MB)
-than UaDetector while maintaining the same functionality at the cost of parsing speed.
+Both UaDetector and UaDetector.Lite create regular expressions on first use, so memory usage grows
+from startup until all of them are loaded. If memory usage is a concern, UaDetector.Lite uses less memory
+(13 MB at startup, up to about 92 MB) than UaDetector (30 MB at startup, up to about 159 MB)
+while maintaining the same functionality at the cost of parsing speed.
 
 > [!NOTE]
 > UAParser is faster because it matches against a smaller set of regular expressions. UaDetector

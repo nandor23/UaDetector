@@ -8,4 +8,11 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\UaDetector\UaDetector.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\tests\UaDetector.Tests\Fixtures\Resources\**\*.json">
+      <Link>Fixtures\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 </Project>
