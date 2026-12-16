@@ -196,12 +196,12 @@ builder.Services.AddUaDetector(options =>
 
 ### Configuration Options
 
-| Option                    | Type        | Default    | Description                                                                                                                                                                             |
-| ------------------------- | ----------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Expiration`              | `TimeSpan?` | `null`     | Entries will expire after this duration, regardless of how frequently they are accessed.                                                                                                |
-| `SlidingExpiration`       | `TimeSpan?` | `null`     | Entries will expire if they haven't been accessed within this time period. The expiration timer resets each time the entry is accessed.                                                 |
-| `ExpirationScanFrequency` | `TimeSpan`  | `1 minute` | Interval between automatic scans that evict expired cache entries.                                                                                                                      |
-| `MaxEntries`              | `long?`     | `null`     | Maximum number of entries allowed in the cache. When the limit is reached, least recently used entries will be evicted.                                                                 |
-| `EvictionPercentage`      | `double`    | `0.05`     | Percentage of cache entries to evict when `MaxEntries` limit is reached. Eviction runs asynchronously. When the cache is full, new entries will not be cached until eviction completes. |
+| Option                    | Type        | Default    | Description                                                                                                                                                                                      |
+| ------------------------- | ----------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Expiration`              | `TimeSpan?` | `null`     | Entries will expire after this duration, regardless of how frequently they are accessed.                                                                                                         |
+| `SlidingExpiration`       | `TimeSpan?` | `null`     | Entries will expire if they haven't been accessed within this time period. The expiration timer resets each time the entry is accessed.                                                          |
+| `ExpirationScanFrequency` | `TimeSpan`  | `1 minute` | Interval between automatic scans that evict expired cache entries.                                                                                                                               |
+| `MaxEntries`              | `long?`     | `null`     | Maximum number of entries allowed in the cache. When the limit is reached, least recently used entries will be evicted. There is no limit by default, so set one for public-facing applications. |
+| `EvictionPercentage`      | `double`    | `0.05`     | Percentage of cache entries to evict when `MaxEntries` limit is reached. Eviction runs asynchronously. When the cache is full, new entries will not be cached until eviction completes.          |
 
 > **Note**: For full documentation, visit the [GitHub repository](https://github.com/nandor23/UaDetector).
