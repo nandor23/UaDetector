@@ -8,6 +8,9 @@ namespace UaDetector.Parsers;
 
 internal static class ParserExtensions
 {
+    // Clients control the header values, and some regexes get very slow on long input.
+    public const int MaxHeaderLength = 512;
+
     private static readonly Regex ClientHintsFragmentMatchRegex = new(
         @"Android (?:1[0-7][.\d]*; (?:K(?: Build/|[;)])|[A-Za-z0-9]{10}; U;.+)|1[0-7]\)) AppleWebKit",
         RegexOptions.IgnoreCase | RegexOptions.Compiled
@@ -99,8 +102,7 @@ internal static class ParserExtensions
                 ? "10"
                 : clientHints.PlatformVersion;
 
-            result = ClientHintsFragmentReplacementRegex.Replace(
-                userAgent,
+            result = ClientHintsFragmentReplacementRegex.Replace(userAgent, _ =>
                 $"Android {platformVersion}; {clientHints.Model}"
             );
         }
@@ -112,6 +114,7 @@ internal static class ParserExtensions
             );
         }
 
+        result = result?.Truncate(MaxHeaderLength);
         return result?.Length > 0;
     }
 

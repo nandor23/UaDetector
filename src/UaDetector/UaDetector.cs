@@ -9,6 +9,7 @@ using UaDetector.Abstractions.Models;
 using UaDetector.Parsers;
 using UaDetector.Parsers.Devices;
 using UaDetector.Registries;
+using UaDetector.Utilities;
 
 namespace UaDetector;
 
@@ -502,6 +503,7 @@ public sealed class UaDetector : IUaDetector
             return false;
         }
 
+        userAgent = userAgent.Truncate(ParserExtensions.MaxHeaderLength);
         var clientHints = ParserExtensions.CreateClientHints(userAgent, headers);
 
         if (_cache is null)

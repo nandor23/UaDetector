@@ -74,6 +74,10 @@ Each parser provides two `TryParse()` methods: one that accepts only the user ag
 that accepts both the user agent string and a collection of HTTP headers.
 For more accurate detection, it is recommended to provide the HTTP headers.
 
+To protect your application from denial-of-service attacks ([ReDoS](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS)),
+only the first 512 characters of the user agent and of each client hint are used. Real user agents are typically under
+250 characters.
+
 >[!TIP]
 > Avoid directly instantiating parsers. The first call to TryParse causes a noticeable delay
 > due to the creation of regular expression objects. To prevent this one-time
@@ -213,7 +217,6 @@ builder.Services.AddUaDetector(options =>
 
 | Option                    | Type        | Default                    | Description                                                                                                                                                                             |
 |---------------------------|-------------|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `MaxKeyLength`            | `int`       | `512`                      | Maximum length allowed for a cache key. Entries with longer keys will not be cached.                                                                                                    |
 | `Expiration`              | `TimeSpan?` | `null`                     | Entries will expire after this duration, regardless of how frequently they are accessed.                                                                                                |
 | `SlidingExpiration`       | `TimeSpan?` | `null`                     | Entries will expire if they haven't been accessed within this time period. The expiration timer resets each time the entry is accessed.                                                 |
 | `ExpirationScanFrequency` | `TimeSpan`  | <code>1&nbsp;minute</code> | Interval between automatic scans that evict expired cache entries.                                                                                                                      |

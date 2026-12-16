@@ -1,4 +1,5 @@
 using Shouldly;
+using UaDetector.Parsers;
 
 namespace UaDetector.Tests.Tests;
 
@@ -86,6 +87,17 @@ public class ClientHintsTests
                 { "Google Chrome", "123.0.6312.99" },
             }
         );
+    }
+
+    [Test]
+    public void Create_WhenHeaderIsTooLong_ShouldTruncateHeader()
+    {
+        var model = new string('a', ParserExtensions.MaxHeaderLength + 1);
+        var headers = new Dictionary<string, string?> { ["Sec-CH-UA-Model"] = model };
+
+        var clientHints = ClientHints.Create(headers);
+
+        clientHints.Model.ShouldBe(model[..ParserExtensions.MaxHeaderLength]);
     }
 
     public static IEnumerable<

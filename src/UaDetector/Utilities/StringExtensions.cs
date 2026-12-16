@@ -39,9 +39,12 @@ internal static class StringExtensions
                 }
             }
 
-            return buffer[count - 1] == ' '
-                ? buffer[..(count - 1)].ToString()
-                : buffer[..count].ToString();
+            if (count > 0 && buffer[count - 1] == ' ')
+            {
+                count--;
+            }
+
+            return buffer[..count].ToString();
         }
 
         /// <summary>
@@ -65,6 +68,14 @@ internal static class StringExtensions
             }
 
             return buffer[..count].ToString();
+        }
+
+        /// <summary>
+        /// Returns at most the first <paramref name="maxLength"/> characters of the input string.
+        /// </summary>
+        public string Truncate(int maxLength)
+        {
+            return text.Length <= maxLength ? text : text[..maxLength];
         }
 
         /// <summary>

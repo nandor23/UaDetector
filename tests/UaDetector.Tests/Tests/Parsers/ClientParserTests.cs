@@ -34,6 +34,20 @@ public class ClientParserTests
     }
 
     [Test]
+    public void TryParse_WhenUserAgentIsTooLong_ShouldTruncateUserAgent()
+    {
+        var userAgent = new string('a', ParserExtensions.MaxHeaderLength + 1);
+        var cache = new RecordingCache();
+        var parser = new ClientParser(new UaDetectorOptions { Cache = cache });
+
+        parser.TryParse(userAgent, out _);
+
+        cache
+            .SetKeys.ShouldHaveSingleItem()
+            .ShouldBe($"client:{userAgent[..ParserExtensions.MaxHeaderLength]}");
+    }
+
+    [Test]
     public void TryParse_WhenCacheProvided_ShouldStoreResultInCache()
     {
         const string userAgent = "okhttp/3.12.1";

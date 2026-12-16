@@ -722,6 +722,7 @@ public sealed partial class OsParser : IOsParser
         [NotNullWhen(true)] out OsInfo? result
     )
     {
+        userAgent = userAgent.Truncate(ParserExtensions.MaxHeaderLength);
         var clientHints = ParserExtensions.CreateClientHints(userAgent, headers);
 
         if (_cache is null)

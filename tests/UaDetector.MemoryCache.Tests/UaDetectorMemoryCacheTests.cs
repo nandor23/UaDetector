@@ -18,32 +18,6 @@ public class UaDetectorMemoryCacheTests
     }
 
     [Test]
-    public void Set_WhenKeyLengthExceedsLimit_ShouldNotCacheValue()
-    {
-        const string key = "123";
-        var cache = new UaDetectorMemoryCache(
-            new UaDetectorMemoryCacheOptions { MaxKeyLength = 1 }
-        );
-
-        cache.Set(key, 23).ShouldBeFalse();
-    }
-
-    [Test]
-    public void Set_WhenKeyLengthEqualsLimit_ShouldCacheValue()
-    {
-        const string key = "123";
-        const int value = 23;
-        var cache = new UaDetectorMemoryCache(
-            new UaDetectorMemoryCacheOptions { MaxKeyLength = 3 }
-        );
-
-        cache.Set(key, value).ShouldBeTrue();
-
-        cache.TryGet(key, out int? result).ShouldBeTrue();
-        result.ShouldBe(value);
-    }
-
-    [Test]
     public void TryGet_WhenKeyNotPresent_ShouldReturnFalseWithDefault()
     {
         var cache = new UaDetectorMemoryCache(new UaDetectorMemoryCacheOptions());

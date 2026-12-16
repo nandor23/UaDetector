@@ -48,6 +48,34 @@ public class BotParserTests
     }
 
     [Test]
+    public void TryParse_WhenUserAgentIsTooLong_ShouldTruncateUserAgent()
+    {
+        var userAgent = new string('a', ParserExtensions.MaxHeaderLength + 1);
+        var cache = new RecordingCache();
+        var parser = new BotParser(new BotParserOptions { Cache = cache });
+
+        parser.TryParse(userAgent, out _);
+
+        cache
+            .SetKeys.ShouldHaveSingleItem()
+            .ShouldBe($"bot:{userAgent[..ParserExtensions.MaxHeaderLength]}");
+    }
+
+    [Test]
+    public void IsBot_WhenUserAgentIsTooLong_ShouldTruncateUserAgent()
+    {
+        var userAgent = new string('a', ParserExtensions.MaxHeaderLength + 1);
+        var cache = new RecordingCache();
+        var parser = new BotParser(new BotParserOptions { Cache = cache });
+
+        parser.IsBot(userAgent);
+
+        cache
+            .SetKeys.ShouldHaveSingleItem()
+            .ShouldBe($"isbot:{userAgent[..ParserExtensions.MaxHeaderLength]}");
+    }
+
+    [Test]
     public void TryParse_WhenCacheProvided_ShouldStoreResultInCache()
     {
         const string userAgent =

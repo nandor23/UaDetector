@@ -19,6 +19,19 @@ public class StringExtensionsTests
         input.RemoveSpaces().ShouldBe(output);
     }
 
+    [Test]
+    [Arguments("Hello", 4, "Hell")]
+    [Arguments("Hello", 5, "Hello")]
+    [Arguments("Hello", 6, "Hello")]
+    public void Truncate_ReturnsAtMostMaxLengthCharacters(
+        string input,
+        int maxLength,
+        string output
+    )
+    {
+        input.Truncate(maxLength).ShouldBe(output);
+    }
+
     public static IEnumerable<Func<(string, string)>> CollapseSpacesTestData()
     {
         yield return () => ("Hello World", "Hello World");
@@ -27,6 +40,8 @@ public class StringExtensionsTests
         yield return () => (" Hello World", "Hello World");
         yield return () => ("  Hello World", "Hello World");
         yield return () => (" Hello   World   ", "Hello World");
+        yield return () => ("   ", "");
+        yield return () => ("", "");
     }
 
     public static IEnumerable<Func<(string, string)>> RemoveSpacesTestData()

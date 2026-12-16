@@ -221,6 +221,33 @@ public class UaDetectorTests
     }
 
     [Test]
+    public void TryParse_WhenUserAgentIsTooLong_ShouldTruncateUserAgent()
+    {
+        var userAgent = new string('a', ParserExtensions.MaxHeaderLength + 1);
+        var cache = new RecordingCache();
+        var uaDetector = new UaDetector(new UaDetectorOptions { Cache = cache });
+
+        uaDetector.TryParse(userAgent, out _);
+
+        cache
+            .SetKeys.ShouldHaveSingleItem()
+            .ShouldBe($"ua:{userAgent[..ParserExtensions.MaxHeaderLength]}");
+    }
+
+    [Test]
+    public void TryParse_WhenBrandIsBlank_ShouldIgnoreBrand()
+    {
+        const string userAgent =
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+        var headers = new Dictionary<string, string?> { ["Sec-CH-UA"] = "\" \";v=\"1\"" };
+        var uaDetector = new UaDetector();
+
+        uaDetector.TryParse(userAgent, headers, out var result).ShouldBeTrue();
+
+        (result.Browser?.Name).ShouldBe("Chrome");
+    }
+
+    [Test]
     public void TryParse_WhenCacheProvided_ShouldStoreResultInCache()
     {
         const string userAgent =

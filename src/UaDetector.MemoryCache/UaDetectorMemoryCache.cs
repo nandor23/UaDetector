@@ -6,28 +6,26 @@ namespace UaDetector.MemoryCache;
 public sealed class UaDetectorMemoryCache : IUaDetectorCache
 {
     private readonly IMemoryCache _memoryCache;
-    private readonly UaDetectorMemoryCacheOptions _cacheOptions;
     private readonly MemoryCacheEntryOptions _entryOptions;
 
     public UaDetectorMemoryCache(UaDetectorMemoryCacheOptions cacheOptions)
     {
-        _cacheOptions = cacheOptions;
         _memoryCache = new Microsoft.Extensions.Caching.Memory.MemoryCache(
             new MemoryCacheOptions
             {
-                ExpirationScanFrequency = _cacheOptions.ExpirationScanFrequency,
-                SizeLimit = _cacheOptions.MaxEntries,
-                CompactionPercentage = _cacheOptions.EvictionPercentage,
+                ExpirationScanFrequency = cacheOptions.ExpirationScanFrequency,
+                SizeLimit = cacheOptions.MaxEntries,
+                CompactionPercentage = cacheOptions.EvictionPercentage,
             }
         );
 
         _entryOptions = new MemoryCacheEntryOptions
         {
-            AbsoluteExpirationRelativeToNow = _cacheOptions.Expiration,
-            SlidingExpiration = _cacheOptions.SlidingExpiration,
+            AbsoluteExpirationRelativeToNow = cacheOptions.Expiration,
+            SlidingExpiration = cacheOptions.SlidingExpiration,
         };
 
-        if (_cacheOptions.MaxEntries is not null)
+        if (cacheOptions.MaxEntries is not null)
         {
             _entryOptions.Size = 1;
         }
@@ -46,12 +44,7 @@ public sealed class UaDetectorMemoryCache : IUaDetectorCache
 
     public bool Set<T>(string key, T? value)
     {
-        if (key.Length <= _cacheOptions.MaxKeyLength)
-        {
-            _memoryCache.Set(key, value, _entryOptions);
-            return true;
-        }
-
-        return false;
+        _memoryCache.Set(key, value, _entryOptions);
+        return true;
     }
 }

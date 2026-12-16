@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using UaDetector.SourceGenerator.Models;
 using UaDetector.Utilities;
 
@@ -9,6 +10,11 @@ public static class RegexBuilder
     private const string IgnoreCase = $"{OptionsType}.IgnoreCase";
     private const string ExplicitCapture = $"{OptionsType}.ExplicitCapture";
     private const string Compiled = $"{OptionsType}.Compiled";
+
+    private static readonly Regex DigitOverlapRegex = new(
+        @"(?<!\\)\\d\+(?=\[[^\]^]*\\d[^\]^]*\][+*])",
+        RegexOptions.Compiled
+    );
 
     public static string BuildRegexFieldDeclaration(
         string methodName,
@@ -118,7 +124,14 @@ public static class RegexBuilder
 
     public static string BuildPattern(string pattern)
     {
-        return RegexPatterns.WithPrefix(pattern);
+        return RegexPatterns.WithPrefix(RemoveDigitOverlap(pattern));
+    }
+
+    // Turns patterns such as "\d+[.\d]+" into "\d[.\d]+". Both match the same text, but the overlapping
+    // digits in the first one cause excessive backtracking.
+    private static string RemoveDigitOverlap(string pattern)
+    {
+        return DigitOverlapRegex.Replace(pattern, @"\d");
     }
 
     private static string EscapeForVerbatimString(this string input)
