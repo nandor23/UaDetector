@@ -81,7 +81,7 @@
     "model": "S601 WiFi"
   },
   {
-    "regex": "(?:PlayStation ?(4 Pro|[2-5]|Portable|Vita)|sony_tv;ps5;|\\(PS3\\))",
+    "regex": "(?:PlayStation ?(4 Pro|[2-5]|Portable|TV|Vita)|sony_tv;ps5;|\\(PS3\\))",
     "brand": "Sony",
     "type": 5,
     "modelVariants": [
@@ -98,7 +98,7 @@
         "name": "PlayStation 3"
       },
       {
-        "regex": "PlayStation ?(4 Pro|[2-5]|Portable|Vita)",
+        "regex": "PlayStation ?(4 Pro|[2-5]|Portable|TV|Vita)",
         "name": "PlayStation $1"
       }
     ]

@@ -415,7 +415,7 @@ public sealed partial class OsParser : IOsParser
                 )
             },
             { CpuArchitectures.LoongArch64, RegexBuilder.BuildRegex("loongarch64") },
-            { CpuArchitectures.Mips, RegexBuilder.BuildRegex("mips") },
+            { CpuArchitectures.Mips, RegexBuilder.BuildRegex("(?:Linux ?)?mips") },
             { CpuArchitectures.SuperH, RegexBuilder.BuildRegex("sh4") },
             { CpuArchitectures.Sparc64, RegexBuilder.BuildRegex("sparc64") },
             {

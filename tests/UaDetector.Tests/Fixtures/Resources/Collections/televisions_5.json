@@ -9207,5 +9207,43 @@
         "code": 2184
       }
     }
+  },
+  {
+    "userAgent": "HbbTV/1.4.1 (+DRM; Sony; MODEL_NAME; PKG_VERSION;;2019LE;) FVC/2.0 (Sony; 2019LE;) sony.hbbtv.tv.2019LE",
+    "device": {
+      "type": 6,
+      "model": "Smart TV (2019)",
+      "brand": {
+        "name": "Sony",
+        "code": 1589
+      }
+    }
+  },
+  {
+    "userAgent": "Mozilla/5.0 (linux armv7I) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/35.0.1916.69 Safari/537.36 OPR/22.0.1481.0 OMI/4.2.9.7.ALSAN4.55 HbbTV/1.2.1 (; Sony; KD-4KD-49XE9005; PKG4.410EUA; 2016;) sony.hbbtv.tv.2016HE",
+    "os": {
+      "name": "GNU/Linux",
+      "code": 73,
+      "cpuArchitecture": "ARM",
+      "family": "GNU/Linux"
+    },
+    "browser": {
+      "name": "Opera Devices",
+      "code": 418,
+      "version": "4.2.9.7",
+      "family": "Opera",
+      "engine": {
+        "name": "Blink",
+        "version": "35.0.1916.69"
+      }
+    },
+    "device": {
+      "type": 6,
+      "model": "KD-4KD-49XE9005",
+      "brand": {
+        "name": "Sony",
+        "code": 1589
+      }
+    }
   }
 ]

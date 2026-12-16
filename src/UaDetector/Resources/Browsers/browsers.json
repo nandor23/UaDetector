@@ -2592,6 +2592,11 @@
     "version": "$1"
   },
   {
+    "regex": "Espial Browser/sig([.\\d]+)",
+    "name": "Espial TV Browser",
+    "version": "$1"
+  },
+  {
     "regex": "(?:Espial|Escape)(?:[/ ](\\d+[.\\d]+))?",
     "name": "Espial TV Browser",
     "version": "$1"
