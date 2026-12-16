@@ -8504,5 +8504,23 @@
       "code": 171,
       "family": "Windows"
     }
+  },
+  {
+    "userAgent": "Mozilla/5.0(Linuxmipsel;U;en-GB)AppleWebKit/537.4 (KHTML,likeGecko)HbbTV/1.2.1(;UMC;MWB;;;)UMC-OTT V1.00",
+    "os": {
+      "name": "GNU/Linux",
+      "code": 73,
+      "cpuArchitecture": "MIPS",
+      "family": "GNU/Linux"
+    }
+  },
+  {
+    "userAgent": "Mozilla/5.0 (PlayStation TV) AppleWebKit/531.3 (KHTML, like Gecko) SCEE/1.0 Nuanti/2.0",
+    "os": {
+      "name": "PlayStation Portable",
+      "code": 117,
+      "version": "TV",
+      "family": "Mobile Gaming Console"
+    }
   }
 ]

@@ -28,6 +28,7 @@ public static class YamlToJsonConverter
 
     private const string CollectionFixturesFile = "collection_fixtures";
     private const string OsFixturesFile = "os_fixtures";
+    private const string DeviceFixturesFile = "device_fixtures";
 
     private static readonly FrozenDictionary<string, ClientType> ClientTypeMappings =
         new Dictionary<string, ClientType>
@@ -250,6 +251,29 @@ public static class YamlToJsonConverter
 
         File.WriteAllText(
             OsFixturesFile + ".json",
+            JsonSerializer.Serialize(result, JsonSerializerOptions)
+        );
+    }
+
+    public static void ConvertDeviceFixture()
+    {
+        var entries = YamlLoader.LoadList<DeviceFixtureYaml>(
+            Path.Combine(BaseDirectory, DeviceFixturesFile + ".yml")
+        );
+
+        var result = entries.Select(x => new DeviceFixture
+        {
+            UserAgent = x.UserAgent,
+            Device = new DeviceInfoInternal
+            {
+                Type = x.Device.Type is null ? null : DeviceTypeMappings[x.Device.Type],
+                Brand = x.Device.Brand,
+                Model = x.Device.Model,
+            },
+        });
+
+        File.WriteAllText(
+            DeviceFixturesFile + ".json",
             JsonSerializer.Serialize(result, JsonSerializerOptions)
         );
     }
