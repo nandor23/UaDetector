@@ -1,5 +1,7 @@
 using System.Collections.Frozen;
 using System.Text.RegularExpressions;
+using UaDetector.Parsers;
+using UaDetector.Utilities;
 
 namespace UaDetector;
 
@@ -167,7 +169,7 @@ internal sealed class ClientHints
             }
 
             var normalizedHeader = header.Key.Replace('_', '-');
-            var value = header.Value;
+            var value = header.Value.Truncate(ParserExtensions.MaxHeaderLength);
 
             if (ArchitectureHeaderNames.Contains(normalizedHeader))
             {

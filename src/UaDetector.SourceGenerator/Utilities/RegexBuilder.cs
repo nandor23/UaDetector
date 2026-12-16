@@ -118,7 +118,14 @@ public static class RegexBuilder
 
     public static string BuildPattern(string pattern)
     {
-        return RegexPatterns.WithPrefix(pattern);
+        // Both forms match the same text, but the original ones get very slow on long digit sequences.
+        var optimizedPattern = pattern
+            .Replace(@"\d+[.\d]+", @"\d[.\d]+")
+            .Replace(@"\d+[.\d]*", @"\d[.\d]*")
+            .Replace(@"\d+[_.\d]*", @"\d[_.\d]*")
+            .Replace(@"\d+[\,\d]*", @"\d[\,\d]*");
+
+        return RegexPatterns.WithPrefix(optimizedPattern);
     }
 
     private static string EscapeForVerbatimString(this string input)

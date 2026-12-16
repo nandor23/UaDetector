@@ -3,6 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 using UaDetector.Abstractions;
 using UaDetector.Abstractions.Models;
 using UaDetector.Parsers.Clients;
+using UaDetector.Utilities;
 
 namespace UaDetector.Parsers;
 
@@ -43,6 +44,7 @@ public sealed class ClientParser : IClientParser
         [NotNullWhen(true)] out ClientInfo? result
     )
     {
+        userAgent = userAgent.Truncate(ParserExtensions.MaxHeaderLength);
         var clientHints = ParserExtensions.CreateClientHints(userAgent, headers);
 
         if (_cache is null)

@@ -32,6 +32,36 @@ public class ParserExtensionsTests
         clientHints.App.ShouldBe(expectedApp);
     }
 
+    [Test]
+    [Arguments("Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36")]
+    [Arguments("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36")]
+    public void TryRestoreUserAgent_WhenModelIsLong_ShouldTruncateResult(string userAgent)
+    {
+        var headers = new Dictionary<string, string?>
+        {
+            ["Sec-CH-UA-Model"] = new string('a', ParserExtensions.MaxHeaderLength),
+        };
+
+        ParserExtensions
+            .TryRestoreUserAgent(userAgent, ClientHints.Create(headers), out var result)
+            .ShouldBeTrue();
+
+        result.Length.ShouldBe(ParserExtensions.MaxHeaderLength);
+    }
+
+    [Test]
+    public void TryRestoreUserAgent_WhenModelContainsDollarSign_ShouldInsertModelUnchanged()
+    {
+        const string userAgent = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36";
+        var headers = new Dictionary<string, string?> { ["Sec-CH-UA-Model"] = "$0" };
+
+        ParserExtensions
+            .TryRestoreUserAgent(userAgent, ClientHints.Create(headers), out var result)
+            .ShouldBeTrue();
+
+        result.ShouldBe("Mozilla/5.0 (Linux; Android 10; $0) AppleWebKit/537.36");
+    }
+
     public static IEnumerable<(
         string userAgent,
         string appHeader,

@@ -1102,6 +1102,7 @@ public sealed partial class BrowserParser : IBrowserParser
         [NotNullWhen(true)] out BrowserInfo? result
     )
     {
+        userAgent = userAgent.Truncate(ParserExtensions.MaxHeaderLength);
         var clientHints = ParserExtensions.CreateClientHints(userAgent, headers);
 
         if (_cache is null)

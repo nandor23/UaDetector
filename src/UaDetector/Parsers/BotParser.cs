@@ -26,6 +26,8 @@ public sealed partial class BotParser : IBotParser
 
     public bool TryParse(string userAgent, [NotNullWhen(true)] out BotInfo? result)
     {
+        userAgent = userAgent.Truncate(ParserExtensions.MaxHeaderLength);
+
         if (_cache is null)
         {
             return TryParseUncached(userAgent, out result);
@@ -68,6 +70,8 @@ public sealed partial class BotParser : IBotParser
 
     public bool IsBot(string userAgent)
     {
+        userAgent = userAgent.Truncate(ParserExtensions.MaxHeaderLength);
+
         if (_cache is null)
         {
             return Chunks.IsMatch(userAgent);

@@ -3,11 +3,6 @@ namespace UaDetector.MemoryCache;
 public sealed class UaDetectorMemoryCacheOptions
 {
     /// <summary>
-    /// Maximum length allowed for a cache key. Entries with longer keys will not be cached.
-    /// </summary>
-    public int MaxKeyLength { get; set; } = 512;
-
-    /// <summary>
     /// Entries will expire after this duration, regardless of how frequently they are accessed.
     /// </summary>
     public TimeSpan? Expiration { get; set; }
