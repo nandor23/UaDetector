@@ -49,6 +49,19 @@ public class ParserExtensionsTests
         result.Length.ShouldBe(ParserExtensions.MaxHeaderLength);
     }
 
+    [Test]
+    public void TryRestoreUserAgent_WhenModelContainsDollarSign_ShouldInsertModelUnchanged()
+    {
+        const string userAgent = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36";
+        var headers = new Dictionary<string, string?> { ["Sec-CH-UA-Model"] = "$0" };
+
+        ParserExtensions
+            .TryRestoreUserAgent(userAgent, ClientHints.Create(headers), out var result)
+            .ShouldBeTrue();
+
+        result.ShouldBe("Mozilla/5.0 (Linux; Android 10; $0) AppleWebKit/537.36");
+    }
+
     public static IEnumerable<(
         string userAgent,
         string appHeader,

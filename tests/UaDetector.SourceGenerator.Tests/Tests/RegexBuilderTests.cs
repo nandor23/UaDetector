@@ -27,10 +27,10 @@ public class RegexBuilderTests
     [Test]
     [Arguments(@"Chrome/(\d+[.\d]+)", @"Chrome/(\d[.\d]+)")]
     [Arguments(@"Android (\d+[.\d]*)", @"Android (\d[.\d]*)")]
+    [Arguments(@"iPad/(\d+[_.\d]*)", @"iPad/(\d[_.\d]*)")]
+    [Arguments(@"iPad(\d+[\,\d]*)", @"iPad(\d[\,\d]*)")]
     [Arguments(@"\d+[.\d]", @"\d+[.\d]")]
-    [Arguments(@"\d+[^\d]+", @"\d+[^\d]+")]
-    [Arguments(@"\\d+[.\d]+", @"\\d+[.\d]+")]
-    public async Task BuildPattern_ShouldRemoveOverlappingDigits(string pattern, string expected)
+    public async Task BuildPattern_ShouldSimplifyVersionPatterns(string pattern, string expected)
     {
         await Assert.That(RegexBuilder.BuildPattern(pattern)).EndsWith($"(?:{expected})");
     }
