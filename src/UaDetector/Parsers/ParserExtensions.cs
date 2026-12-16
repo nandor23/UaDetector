@@ -8,7 +8,6 @@ namespace UaDetector.Parsers;
 
 internal static class ParserExtensions
 {
-    // Clients control the header values, and some regexes get very slow on long input.
     public const int MaxHeaderLength = 512;
 
     private static readonly Regex ClientHintsFragmentMatchRegex = new(

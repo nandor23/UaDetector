@@ -235,12 +235,12 @@ while maintaining the same functionality at the cost of parsing speed.
 
 ### Library Comparison
 
-| Method             | Mean       | Error    | StdDev   | Ratio | Allocated | Alloc Ratio |
-|------------------- |-----------:|---------:|---------:|------:|----------:|------------:|
-| UaDetector         |   255.7 us |  4.18 us |  3.91 us |  1.00 |   2.12 KB |        1.00 |
-| UaDetector.Lite    | 1,141.6 us | 10.52 us |  8.79 us |  4.46 |   2.12 KB |        1.00 |
-| UAParser           |   303.8 us |  2.31 us |  2.05 us |  1.19 |  35.14 KB |       16.60 |
-| DeviceDetector.NET | 1,476.7 us | 12.45 us | 11.65 us |  5.78 |  288.8 KB |      136.41 |
+| Method              | Mean       | Error    | StdDev   | Ratio | Allocated | Alloc Ratio |
+|---------------------|-----------:|---------:|---------:|------:|----------:|------------:|
+| **UaDetector**      |   255.7 us |  4.18 us |  3.91 us |  1.00 |   2.12 KB |        1.00 |
+| **UaDetector.Lite** | 1,141.6 us | 10.52 us |  8.79 us |  4.46 |   2.12 KB |        1.00 |
+| UAParser            |   303.8 us |  2.31 us |  2.05 us |  1.19 |  35.14 KB |       16.60 |
+| DeviceDetector.NET  | 1,476.7 us | 12.45 us | 11.65 us |  5.78 |  288.8 KB |      136.41 |
 
 ### Individual Parser Performance
 
