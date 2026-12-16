@@ -52,6 +52,6 @@ public static class TestUserAgents
         "Linux UPnP/1.0 Sonos/82.2-59204 (ZPS54)",
         "Mozilla/5.0 (Linux; U; Android 12; en-us; DiLink5.0 For BYD AUTO Build/SKQ1.230128.001) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.86 MQQBrowser/13.1 Mobile Safari/537.36 COVC/047113",
         "Mozilla/5.0 (Linux; Android 4.3; EK-GC200 Build/JSS15J) AppleWebKit/537.36 (KHTML like Gecko) Chrome/35.0.1916.141 Mobile Safari/537.36",
-        "RSSOwl/2.2.1.201312301314 (Windows; U; en)"
+        "RSSOwl/2.2.1.201312301314 (Windows; U; en)",
     ];
 }
